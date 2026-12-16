@@ -1,8 +1,9 @@
-"""Verify BDFD9 v3 files and build an untouched official-test crop manifest.
+"""Verify BDFD9 v3 and build the official-test crops used for the C1 baseline.
 
-Only the source class ``Oil Spot`` is mapped to the product stain class. Hole and
-DropStitch remain out-of-taxonomy/ambiguous because the source documents disagreement.
-No source training or validation images are used to fit the FabricVision classifier.
+Only ``Oil Spot`` maps to stain. Other classes, including the source's
+Hole/DropStitch disagreement, remain out-of-taxonomy or ambiguous. The later C2
+experiment has a separate manifest builder for official train/validation data;
+this script still writes only test manifests and must not be used for fitting.
 """
 
 import argparse

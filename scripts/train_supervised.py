@@ -133,7 +133,7 @@ def normalized(images, device):
     return (inputs - MEAN.to(device)) / STD.to(device)
 
 
-def make_model(segment, pretrained, architecture="mobilenet_v3_small"):
+def make_model(segment, pretrained, architecture="mobilenet_v3_small", num_classes=3):
     if segment:
         import segmentation_models_pytorch as smp
         model = smp.Unet("resnet34", encoder_weights=None, classes=1)
@@ -145,16 +145,16 @@ def make_model(segment, pretrained, architecture="mobilenet_v3_small"):
     from torch import nn
     if architecture == "mobilenet_v3_small":
         model = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT if pretrained else None)
-        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, len(CLASSES))
+        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, num_classes)
     elif architecture == "mobilenet_v3_large":
         model = models.mobilenet_v3_large(weights=models.MobileNet_V3_Large_Weights.DEFAULT if pretrained else None)
-        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, len(CLASSES))
+        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, num_classes)
     elif architecture == "efficientnet_b0":
         model = models.efficientnet_b0(weights=models.EfficientNet_B0_Weights.DEFAULT if pretrained else None)
-        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, len(CLASSES))
+        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, num_classes)
     elif architecture == "convnext_tiny":
         model = models.convnext_tiny(weights=models.ConvNeXt_Tiny_Weights.DEFAULT if pretrained else None)
-        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, len(CLASSES))
+        model.classifier[-1] = nn.Linear(model.classifier[-1].in_features, num_classes)
     else:
         raise ValueError(f"Unsupported classifier architecture: {architecture}")
     return model

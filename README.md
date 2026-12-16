@@ -11,9 +11,9 @@ These models are adapted research components. The results below are measurements
 ## Verified status · 16 December 2026
 
 - **PatchCore:** V4 is the current best local checkpoint. On the shared 2,032-image validation set it reached 84.43% F1, versus 76.11% for V3. It is slower (14.40 ms/image GPU versus 6.13 ms). The best V5 candidate reached 82.86% F1, so it did not replace V4. On the reserved 3,207-image test, V4 reached 74.88% F1 and a 9.29% clean-image false-positive rate. AITEX had been used during development, so that test is not fully independent.
-- **U-Net:** the retained baseline reached 54.85% Dice on its existing test report. A four-epoch experiment adding more polygon data improved FabriD localization but regressed AITEX, RAW-FABRID, and WFDD; it is not selected as a general replacement.
-- **MobileNetV3-Large:** C1 was trained for eight epochs using FabriD V5 crops plus mapped TILDA-OBB training crops. On the same 578 validation crops, macro-F1 rose from 76.34% (FabriD-only C0) to 81.55% (C1). A small independent-source BDFD9 check found only 10/14 Oil Spot crops as stain; just 4/14 passed the frozen 0.90 confidence cutoff. Of 148 out-of-taxonomy/ambiguous crops, the selected CPU candidate incorrectly accepted 67 as known classes. This is not reliable enough for automatic category decisions.
-- **CPU classifier option:** selective INT8 quantization of only the classifier layers preserved validation accuracy and macro-F1, reduced the ONNX file from 16.81 MB to 13.15 MB, and reduced measured CPU batch-one p50 from 1.83 ms to 1.44 ms. This is model-only time; it excludes decoding, cropping, and image preprocessing. Full INT8 was substantially less accurate and slower, so it was rejected.
+- **U-Net:** the retained baseline reached 54.85% Dice on its existing test report. A four-epoch experiment adding more polygon data improved FabriD localization but regressed AITEX, RAW-FABRID, and WFDD. In the U-Net + C2 full-image check it matched only 156/930 annotated crop windows and emitted 27,616 regions, so localization remains the main pipeline failure.
+- **MobileNetV3-Large C2:** trained for 12 epochs with an explicit unknown/review output using FabriD V5, TILDA-OBB, and BDFD9 official train/validation crops. It reached 81.20% four-class validation macro-F1. At its frozen 0.80 cutoff it accepted 459/661 known test crops at 93.90% accuracy and falsely accepted 19/269 unknown test crops. On the same 647 known FabriD/TILDA test crops, known-class macro-F1 was 84.79% versus C1's 84.06%. BDFD9 train/validation were used, and the C1 BDFD9 test was previously inspected; this is a held-out split result, not an unseen-source test. C2 is the photo-mode review-aware candidate, not an autonomous factory classifier.
+- **CPU classifier option:** the measured selective-INT8 ONNX is the three-class C1 model, not C2. It preserved C1 validation accuracy and macro-F1, reduced the file from 16.81 MB to 13.15 MB, and reduced CPU batch-one p50 from 1.83 ms to 1.44 ms. This model-only time excludes decoding, cropping, and preprocessing. Full INT8 was slower and less accurate. C2 has no ONNX export or CPU benchmark yet.
 - **Live phone scanning:** not validated. No held-out annotated phone video was available.
 
 See [MODEL_REPORT.md](MODEL_REPORT.md) for the detailed comparison and limitations, [MODEL_ARTIFACTS.md](MODEL_ARTIFACTS.md) for the packaged models and checksums, [audit/datasets.csv](audit/datasets.csv) for the data inventory, and [audit/research_sources.md](audit/research_sources.md) for source and code provenance.
@@ -58,6 +58,17 @@ Example C1 classifier command after the matching data and manifests are restored
   --architecture mobilenet_v3_large --epochs 8 --batch 24 `
   --freeze-epochs 1 --learning-rate 0.00025 --backbone-lr 0.00005 --defer-test
 ```
+
+To rebuild and train the C2 review-aware candidate after restoring the audited BDFD9, TILDA-OBB, FabriD data and source manifests:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\prepare_classifier_c2_unknown.py
+.\.venv\Scripts\python.exe scripts\train_classifier_c2_unknown.py `
+  --epochs 12 --batch 24 --eval-batch 64 --patience 4 `
+  --freeze-epochs 1 --learning-rate 0.00015 --backbone-lr 0.00002
+```
+
+Run `scripts\evaluate_classifier_c2_unknown.py` only after the validation-selected checkpoint and cutoff are frozen. The trainer intentionally does not read the test manifest.
 
 ## Repository contents
 

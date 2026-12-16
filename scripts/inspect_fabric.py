@@ -25,7 +25,7 @@ def overlap(a, b):
 class Inspector:
     def __init__(self, device, include_patchcore=False,
                  unet_checkpoint=Path("artifacts/final/unet_resnet34_baseline.pt"),
-                 classifier_checkpoint=Path("artifacts/final/mobilenet_v3_large_c1_tilda.pt"),
+                 classifier_checkpoint=Path("artifacts/final/mobilenet_v3_large_c2_unknown.pt"),
                  classifier_onnx=None, patchcore_checkpoint=Path("artifacts/final/patchcore_v4.pt")):
         self.device = torch.device(device)
         self.models, self.thresholds = [], []
@@ -37,13 +37,19 @@ class Inspector:
 
         classifier_state = torch.load(classifier_checkpoint, map_location="cpu", weights_only=True)
         self.thresholds.append(classifier_state["threshold"])
+        self.class_names = list(classifier_state.get("classes", CLASSES))
+        self.review_index = next((index for index, name in enumerate(self.class_names)
+                                  if name.lower() in {"unknown/review", "unknown", "unknown / needs review"}), None)
         self.classifier_session = None
         if classifier_onnx:
+            if len(self.class_names) != 3:
+                raise ValueError("The packaged ONNX models have three outputs; pair them with the C1 three-class checkpoint")
             import onnxruntime as ort
             self.classifier_session = ort.InferenceSession(str(classifier_onnx), providers=["CPUExecutionProvider"])
             self.models.append(None)
         else:
-            classifier = make_model(False, False, classifier_state.get("architecture", "mobilenet_v3_small"))
+            classifier = make_model(False, False, classifier_state.get("architecture", "mobilenet_v3_small"),
+                                    num_classes=len(self.class_names))
             classifier.load_state_dict(classifier_state["model"])
             self.models.append(classifier.eval().to(self.device))
         self.patchcore = None
@@ -104,7 +110,11 @@ class Inspector:
         else:
             score, index = F.softmax(self.models[1](self.tensor(crop, 160).unsqueeze(0).to(self.device)), dim=1)[0].max(0)
             index, score = int(index), float(score)
-        return index, score, CLASSES[index] if score >= self.thresholds[1] else "Unknown / Needs Review"
+        accepted = score >= self.thresholds[1] and index != self.review_index
+        return index, score, self.class_names[index] if accepted else "Unknown / Needs Review"
+
+    def accepts(self, index, score):
+        return score >= self.thresholds[1] and index != self.review_index
 
 
 def paired_boxes(predictions, actual):
@@ -143,9 +153,10 @@ def crop_test(inspector, output, manifest):
             index, score, _ = inspector.classify(image, boxes[pred])
             actual_labels.append(int(truth[true]["label"]))
             predicted_labels.append(index)
-            accepted.append(score >= inspector.thresholds[1])
-            proposals.append({"box": boxes[pred], "reference": CLASSES[int(truth[true]["label"])],
-                              "top_class": CLASSES[index], "score": score, "operator_review": not accepted[-1]})
+            accepted.append(inspector.accepts(index, score))
+            proposals.append({"box": boxes[pred], "reference": inspector.class_names[int(truth[true]["label"])],
+                              "top_class": inspector.class_names[index], "score": score,
+                              "operator_review": not accepted[-1]})
         evidence.append({"image": path, "proposed_boxes": boxes, "matched_regions": proposals})
         if matches and not (output / "example_overlay.png").exists():
             from PIL import ImageDraw
@@ -171,9 +182,11 @@ def crop_test(inspector, output, manifest):
     }
     if actual_labels:
         report["classification_on_matched_proposals"] = classification_report(
-            actual_labels, predicted_labels, labels=list(range(len(CLASSES))), target_names=CLASSES,
+            actual_labels, predicted_labels, labels=list(range(len(inspector.class_names))),
+            target_names=inspector.class_names,
             zero_division=0, output_dict=True)
-        report["confusion_matrix"] = confusion_matrix(actual_labels, predicted_labels, labels=[0, 1, 2]).tolist()
+        report["confusion_matrix"] = confusion_matrix(
+            actual_labels, predicted_labels, labels=list(range(len(inspector.class_names)))).tolist()
     (output / "pipeline_crop_test.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     (output / "pipeline_crop_predictions.json").write_text(json.dumps(evidence, indent=2), encoding="utf-8")
     print(report, flush=True)
@@ -250,7 +263,7 @@ def inspect_image(inspector, path, output):
         crop = image.crop((max(0, x0-pad), max(0, y0-pad), min(image.width, x1+pad), min(image.height, y1+pad)))
         crop.save(output / f"crop-{index:03d}.jpg")
         instances.append({"instance_id": index, "box_xyxy": box, "category": category,
-                          "top_category": CLASSES[class_index], "confidence": confidence,
+                          "top_category": inspector.class_names[class_index], "confidence": confidence,
                           "reason": "The crop was proposed from the U-Net probability mask and, when enabled, PatchCore anomaly heatmap."})
     overlay.save(output / "inspection_overlay.jpg")
     probability = np.uint8(np.clip(heat, 0, 1) * 255)
@@ -284,7 +297,7 @@ def main():
     parser.add_argument("--unet-checkpoint", type=Path,
                         default=Path("artifacts/final/unet_resnet34_baseline.pt"))
     parser.add_argument("--classifier-checkpoint", type=Path,
-                        default=Path("artifacts/final/mobilenet_v3_large_c1_tilda.pt"))
+                        default=Path("artifacts/final/mobilenet_v3_large_c2_unknown.pt"))
     parser.add_argument("--classifier-onnx", type=Path,
                         help="Optional selected ONNX/QDQ classifier; use the checkpoint for its calibrated threshold")
     parser.add_argument("--patchcore-checkpoint", type=Path,
