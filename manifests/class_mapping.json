@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "product_classes": [
+    {"id": 0, "name": "hole/tear"},
+    {"id": 1, "name": "stain/discolouration"},
+    {"id": 2, "name": "pulled/broken thread"}
+  ],
+  "non_class_outcomes": [
+    {"name": "Unknown Defect / Needs Review", "meaning": "A credible localized anomaly that cannot be assigned reliably to one supported class."},
+    {"name": "Rejected Candidate", "meaning": "A candidate reviewed as a normal feature, such as a print, seam, fold, or shadow."},
+    {"name": "Retake / Poor Visibility", "meaning": "Image quality or framing prevents a reliable inspection."},
+    {"name": "Clean", "meaning": "Quality checks pass and no credible defect candidate remains."}
+  ],
+  "source_mappings": {
+    "FabriD V5": {
+      "1 hole": "hole/tear",
+      "3 stain": "stain/discolouration",
+      "2 missing yarn": "pulled/broken thread (broad family; retain original label)",
+      "0 needle mark": "excluded from known-class classifier training; preserved as anomaly/unknown candidate",
+      "4 defect-free": "clean only in verified clean image context"
+    },
+    "TILDA-OBB": {
+      "Cut": "hole/tear after crop-level semantic review",
+      "Hole": "hole/tear",
+      "Stain": "stain/discolouration",
+      "Thread Defect": "pulled/broken thread after crop-level semantic review",
+      "Foreign Object": "unknown / needs review; excluded from the three supported classes"
+    },
+    "Fabric Anomaly Recognition Dataset": {
+      "Hole": "hole/tear",
+      "Broken End": "pulled/broken thread",
+      "Oil Stains": "stain/discolouration"
+    },
+    "BDFD9": {
+      "Oil Spot": "stain/discolouration",
+      "Hole and DropStitch": "Unknown / Needs Review; the source reports inter-annotator disagreement, including Hole-to-DropStitch relabels",
+      "Knot, Horizontal LineMark, Vertical LineMark, Setup, Slub, Yarn Dust": "Unknown / Needs Review; preserve source labels and do not force these machine/textile conditions into the three product classes"
+    },
+    "Garment_condition_holes": {
+      "Hole": "hole/tear; this source alone cannot validate stains or thread damage"
+    },
+    "FabricSpotDefect": {
+      "Spot": "stain/discolouration only where the crop annotation is confirmed; never use as a class-specific label for all spots"
+    },
+    "Kaggle multi-class": {
+      "Hole": "hole/tear",
+      "Stain": "stain/discolouration",
+      "Broken stitch": "pulled/broken thread only after source-label review",
+      "Horizontal, Vertical, Lines, Needle mark, Pinched fabric": "preserve source labels; do not force into the three product classes"
+    }
+  },
+  "rules": [
+    "Keep each dataset's original class ID and text label in manifests.",
+    "Do not create masks from image-level labels or bounding boxes.",
+    "Use multi-defect image crops only when the crop maps to a verified individual annotation.",
+    "Unknown, rejected candidate, poor visibility, and clean are distinct outcomes.",
+    "All cross-dataset mappings require validation examples and manual review before model claims."
+  ]
+}

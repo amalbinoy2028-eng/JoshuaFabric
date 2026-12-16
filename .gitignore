@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Dataset archives, extracted source files, and generated masks stay local.
+downloads/
+datasets/
+
+# Local audit manifests include user-specific paths. Publish only the aggregate inventory and provenance note.
+audit/*
+!audit/datasets.csv
+!audit/research_sources.md
+
+# Checkpoints and run outputs stay local; their transfer and dataset rights are tracked separately.
+models/
+logs/
+results/
+
+# Split manifests contain absolute local data paths. Keep only the public class mapping.
+manifests/*
+!manifests/class_mapping.json
+
+# Local Drive restoration artifacts may contain account/file metadata.
+scripts/drive_inventory.json
+scripts/restore_drive.ps1
+scripts/resume_raw_fabrid.ps1
