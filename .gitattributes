@@ -1,0 +1,2 @@
+artifacts/final/*.pt filter=lfs diff=lfs merge=lfs -text
+artifacts/final/*.onnx filter=lfs diff=lfs merge=lfs -text

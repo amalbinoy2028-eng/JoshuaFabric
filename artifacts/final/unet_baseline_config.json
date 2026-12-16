@@ -1,0 +1,23 @@
+{
+  "architecture": "SMP U-Net ResNet34",
+  "resolution": 256,
+  "overlap": 64,
+  "training_batch": 8,
+  "heldout_batch": 24,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "interpolation": "bilinear image, nearest-neighbor mask",
+  "threshold": 0.25,
+  "best_epoch": 3,
+  "epoch_count": 6,
+  "pretrained_sha256": "b627a593bcbe140c234610266fe4f8ae95ea42fc881d091c9b6052e6b1d0590f",
+  "checkpoint_sha256": "a906eb780e0429004f4f19c8ebc56e09ee60cb6be96a96a6a48ec2941d4c87ff"
+}

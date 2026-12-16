@@ -1,0 +1,44 @@
+{
+  "architecture": "mobilenet_v3_large",
+  "input_shape": [
+    1,
+    3,
+    160,
+    160
+  ],
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "class_names": [
+    "hole",
+    "stain",
+    "thread damage"
+  ],
+  "checkpoint_threshold": 0.9,
+  "quantization": {
+    "format": "QDQ static PTQ",
+    "activation_type": "QUInt8",
+    "weight_type": "QInt8",
+    "per_channel": true,
+    "calibration_method": "MinMax",
+    "calibration_manifest": "not included; calibration used 256 crops from training groups only",
+    "calibration_rows_used": 256,
+    "calibration_groups": "training split only",
+    "providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "artifacts": {
+    "classifier_fp32.onnx": 16813508,
+    "classifier_fp32_preprocessed.onnx": 16831672,
+    "classifier_int8_qdq.onnx": 4699831,
+    "pytorch_checkpoint": 17017877
+  }
+}

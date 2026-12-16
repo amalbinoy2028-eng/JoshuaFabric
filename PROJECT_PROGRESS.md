@@ -25,10 +25,10 @@ Updated 16 December 2026. This is the current verified handover record.
 
 | Job | Local checkpoint/artifact | Decision |
 |---|---|---|
-| Anomaly detection | `models/patchcore_final/patchcore_final.pt` | PatchCore V4; strongest verified validation result among V3/V4/V5 candidates. |
-| Pixel masks | `models/unet_final/best.pt` | Retain the baseline; expanded candidate is rejected as a general replacement. |
-| Crop category | `models/classifier_mnv3_large_c1_tilda/best.pt` | Best validation classifier, but BDFD9 shows weak unfamiliar-class rejection. Use Needs Review; not autonomous classification. |
-| Faster CPU crop category | `models/classifier_mnv3_large_c1_tilda/onnx/classifier_gemm_int8_qdq.onnx` | Validation quality matched FP32; measured model-only CPU p50 was 1.44 ms. Keep FP32 available as comparison/fallback. |
+| Anomaly detection | `artifacts/final/patchcore_v4.pt` | PatchCore V4; strongest verified validation result among V3/V4/V5 candidates. |
+| Pixel masks | `artifacts/final/unet_resnet34_baseline.pt` | Retain the baseline; expanded candidate is rejected as a general replacement. |
+| Crop category | `artifacts/final/mobilenet_v3_large_c1_tilda.pt` | Best validation classifier, but BDFD9 shows weak unfamiliar-class rejection. Use Needs Review; not autonomous classification. |
+| Faster CPU crop category | `artifacts/final/mobilenet_v3_large_c1_tilda_selective_int8.onnx` | Validation quality matched FP32; measured model-only CPU p50 was 1.44 ms. Keep FP32 available as comparison/fallback. |
 
 ## Data inventory and limits
 
@@ -40,7 +40,7 @@ The source inventory also records skipped candidates and why they were not used,
 
 ## Local evidence
 
-All datasets, local manifests, checkpoints, training logs, and generated prediction images remain in the working directory and are excluded from Git. Key evidence paths:
+Datasets, local manifests, training logs, generated prediction images, and non-selected checkpoints remain local and are excluded from Git. The selected final model artifacts are packaged under `artifacts/final/` using Git LFS. Key evidence paths:
 
 - PatchCore gallery: `results/local-patchcore-2026-12-15/final-test/visuals/prediction-gallery.png`
 - BDFD9 category gallery: `results/bdfd9-test-locked/visuals/bdfd9_classifier_gallery.png`
@@ -53,4 +53,4 @@ Still-image training and the current locked-source evaluation are complete. No a
 
 ## GitHub handoff
 
-The public source set is committed locally on branch `main` as `first commit` (41 files; source, inventory/provenance, requirements, and reports only). Dataset files, manifests with local paths, checkpoints, logs, and generated images remain excluded. The first push to `https://github.com/joshuajomon/FabricVision.git` was rejected with HTTP 403 because the active GitHub credential is `amalbinoy2028-eng` and lacks write permission. After switching to an authorized credential or granting that account write access, retry with `git push -u origin main`.
+The source, inventory, requirements, reports, corrected source-class mapping, and selected final model artifacts are being published to `https://github.com/amalbinoy2028-eng/JoshuaFabric.git`. The existing local history begins with commit `0ff5587`. Model files use Git LFS; datasets, local-path manifests, logs, generated images, and non-selected checkpoints remain excluded. AITEX and WFDD redistribution terms are not established in the source audit; review those records before redistributing the derived model artifacts or using them commercially.

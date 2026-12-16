@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "models/patchcore_final/thresholds.json",
+  "global": 50.66837692260742,
+  "by_dataset": {
+    "AITEX": 42.47053146362305,
+    "KAGGLE": 47.42066192626953,
+    "RAW_FABRID": 29.85337257385254,
+    "WFDD": 52.875396728515625
+  },
+  "pixel": 50.0
+}

@@ -23,9 +23,10 @@ def overlap(a, b):
 
 
 class Inspector:
-    def __init__(self, device, include_patchcore=False, unet_checkpoint=Path("models/unet_final/best.pt"),
-                 classifier_checkpoint=Path("models/classifier_mnv3_large_c1_tilda/best.pt"),
-                 classifier_onnx=None, patchcore_checkpoint=Path("models/patchcore_final/patchcore_final.pt")):
+    def __init__(self, device, include_patchcore=False,
+                 unet_checkpoint=Path("artifacts/final/unet_resnet34_baseline.pt"),
+                 classifier_checkpoint=Path("artifacts/final/mobilenet_v3_large_c1_tilda.pt"),
+                 classifier_onnx=None, patchcore_checkpoint=Path("artifacts/final/patchcore_v4.pt")):
         self.device = torch.device(device)
         self.models, self.thresholds = [], []
         unet_state = torch.load(unet_checkpoint, map_location="cpu", weights_only=True)
@@ -280,13 +281,14 @@ def main():
     parser.add_argument("--roll")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cuda")
-    parser.add_argument("--unet-checkpoint", type=Path, default=Path("models/unet_final/best.pt"))
+    parser.add_argument("--unet-checkpoint", type=Path,
+                        default=Path("artifacts/final/unet_resnet34_baseline.pt"))
     parser.add_argument("--classifier-checkpoint", type=Path,
-                        default=Path("models/classifier_mnv3_large_c1_tilda/best.pt"))
+                        default=Path("artifacts/final/mobilenet_v3_large_c1_tilda.pt"))
     parser.add_argument("--classifier-onnx", type=Path,
                         help="Optional selected ONNX/QDQ classifier; use the checkpoint for its calibrated threshold")
     parser.add_argument("--patchcore-checkpoint", type=Path,
-                        default=Path("models/patchcore_final/patchcore_final.pt"))
+                        default=Path("artifacts/final/patchcore_v4.pt"))
     parser.add_argument("--manifest", type=Path,
                         default=Path("models/classifier_mnv3_large_c1_tilda/test_manifest.csv"))
     args = parser.parse_args()

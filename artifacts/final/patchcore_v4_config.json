@@ -1,0 +1,25 @@
+{
+  "backbone": "wide_resnet50_2",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "num_neighbors": 9,
+  "image_size": 256,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "bank_shape": [
+    3943,
+    1536
+  ],
+  "cpu_channels_last": true,
+  "sha256": "2b5887ac3a23a161d088fe56f92ebe25c3bc75fe6daf5c35058d9787412d21b5"
+}

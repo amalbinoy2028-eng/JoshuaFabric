@@ -1,4 +1,4 @@
-# FabricVision
+# JoshuaFabric
 
 FabricVision is a research project for spotting fabric irregularities in images. It combines three models with different jobs:
 
@@ -16,11 +16,20 @@ These models are adapted research components. The results below are measurements
 - **CPU classifier option:** selective INT8 quantization of only the classifier layers preserved validation accuracy and macro-F1, reduced the ONNX file from 16.81 MB to 13.15 MB, and reduced measured CPU batch-one p50 from 1.83 ms to 1.44 ms. This is model-only time; it excludes decoding, cropping, and image preprocessing. Full INT8 was substantially less accurate and slower, so it was rejected.
 - **Live phone scanning:** not validated. No held-out annotated phone video was available.
 
-See [MODEL_REPORT.md](MODEL_REPORT.md) for the detailed comparison, datasets, exact limitations, and local artifact paths. See [audit/datasets.csv](audit/datasets.csv) for all audited and considered data sources and [audit/research_sources.md](audit/research_sources.md) for source and code provenance.
+See [MODEL_REPORT.md](MODEL_REPORT.md) for the detailed comparison and limitations, [MODEL_ARTIFACTS.md](MODEL_ARTIFACTS.md) for the packaged models and checksums, [audit/datasets.csv](audit/datasets.csv) for the data inventory, and [audit/research_sources.md](audit/research_sources.md) for source and code provenance.
 
 ## Start locally
 
 The checked-in lock file describes the Windows/Python 3.14/CUDA 13.0 environment used for these runs. For CPU-only or other operating systems, select a matching PyTorch/Torchvision build instead of installing that CUDA wheel set.
+
+To get the selected model files on a new device, install Git LFS, clone the repository, and pull the artifacts:
+
+```powershell
+git lfs install
+git clone https://github.com/amalbinoy2028-eng/JoshuaFabric.git
+cd JoshuaFabric
+git lfs pull
+```
 
 ```powershell
 py -3.14 -m venv .venv
@@ -28,7 +37,16 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-optimization.txt
 ```
 
-Data archives, local manifests, model weights, predictions, and images are intentionally excluded from this public source repository. Obtain datasets from their recorded publishers, follow their licences, restore them locally, and regenerate path manifests before running training. Never copy a test manifest into training or calibration.
+Raw dataset archives and images, local path manifests, training logs, predictions, and non-selected checkpoints are intentionally excluded. The selected model artifacts are included separately under `artifacts/final/`. Obtain datasets from their recorded publishers, follow their licences, restore them locally, and regenerate path manifests before running training. Never copy a test manifest into training or calibration.
+
+Example photo inspection with the packaged models:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\inspect_fabric.py `
+  --image path\to\fabric_photo.jpg `
+  --output results\inspection `
+  --device cuda
+```
 
 Example C1 classifier command after the matching data and manifests are restored:
 
@@ -47,6 +65,7 @@ Example C1 classifier command after the matching data and manifests are restored
 - `manifests/class_mapping.json` — supported classes and conservative source-label rules.
 - `audit/datasets.csv` — audited and skipped sources, counts, labels, licences, and intended uses.
 - `audit/research_sources.md` — reviewed public implementations and data/weight provenance.
+- `artifacts/final/` and `MODEL_ARTIFACTS.md` — selected model checkpoints, runtime variants, configuration, and SHA-256 checksums.
 - `requirements.lock.txt` and `requirements-optimization.txt` — training and optional ONNX dependencies.
 
-Model checkpoints and dataset files are not redistributed here. Some source dataset terms are unstated or limited; check the inventory before reuse.
+Selected final model artifacts are versioned under `artifacts/final/` with Git LFS. Raw datasets, local-path manifests, run logs, prediction images, and non-selected checkpoints are excluded. Some source dataset terms are unstated or limited; review the inventory before redistributing model artifacts or using them commercially.

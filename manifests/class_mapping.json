@@ -20,7 +20,7 @@
       "4 defect-free": "clean only in verified clean image context"
     },
     "TILDA-OBB": {
-      "Cut": "hole/tear after crop-level semantic review",
+      "Cut": "Unknown / Needs Review; the source label is not precise enough to equate with a tear",
       "Hole": "hole/tear",
       "Stain": "stain/discolouration",
       "Thread Defect": "pulled/broken thread after crop-level semantic review",

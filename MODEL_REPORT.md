@@ -22,7 +22,7 @@ PatchCore is fitted by building a memory bank of normal image features; it does 
 | V4 | 2,032 | 93.16% | 82.86% | 86.07% | **84.43%** | **84.07%** | 4.89% | 14.40 |
 | Best V5 candidate (256 px, tiled) | 2,032 | 92.57% | 82.39% | 83.33% | 82.86% | 84.52% | 4.89% | 33.50 |
 
-V4 is the selection: V5 did not improve F1, and V4 was much faster than the best V5 tiling candidate. V4's reserved 3,207-image test result was 87.22% accuracy, 73.17% precision, 76.66% recall, 74.88% F1, 92.16% AUROC, and 9.29% false positives among clean images. Earlier AITEX use during development means this test is not fully independent. The V4 checkpoint is about 124 MB and remains local.
+V4 is the selection: V5 did not improve F1, and V4 was much faster than the best V5 tiling candidate. V4's reserved 3,207-image test result was 87.22% accuracy, 73.17% precision, 76.66% recall, 74.88% F1, 92.16% AUROC, and 9.29% false positives among clean images. Earlier AITEX use during development means this test is not fully independent. The selected V4 checkpoint is packaged at `artifacts/final/patchcore_v4.pt` using Git LFS.
 
 ### U-Net — “Which pixels look defective?”
 
@@ -108,14 +108,14 @@ Local images and result reports are not committed to Git. They are saved in:
 
 ## Best available artifacts
 
-| Job | Local path | Why |
+| Job | Packaged artifact | Why |
 |---|---|---|
-| PatchCore anomaly scoring | `models/patchcore_final/patchcore_final.pt` | V4 beat the tested V3/V5 candidates on validation F1. |
-| U-Net mask proposal | `models/unet_final/best.pt` | Better general-source choice than the expanded candidate, though its error rate remains high. |
-| Crop classification | `models/classifier_mnv3_large_c1_tilda/best.pt` | Best validation macro-F1 among the tested classifier candidates. |
-| Faster CPU classifier | `models/classifier_mnv3_large_c1_tilda/onnx/classifier_gemm_int8_qdq.onnx` | Preserved validation quality and reduced model-only CPU time/size. |
+| PatchCore anomaly scoring | `artifacts/final/patchcore_v4.pt` | V4 beat the tested V3/V5 candidates on validation F1. |
+| U-Net mask proposal | `artifacts/final/unet_resnet34_baseline.pt` | Better general-source choice than the expanded candidate, though its error rate remains high. |
+| Crop classification | `artifacts/final/mobilenet_v3_large_c1_tilda.pt` | Best validation macro-F1 among the tested classifier candidates. |
+| Faster CPU classifier | `artifacts/final/mobilenet_v3_large_c1_tilda_selective_int8.onnx` | Preserved validation quality and reduced model-only CPU time/size. |
 
-These checkpoints and ONNX files stay in the local workspace. They are not pushed: raw datasets are under mixed or unstated terms, and the PatchCore file is about 124 MB. Public GitHub contains reusable source and report files only.
+The selected PatchCore V4 and U-Net baseline checkpoints, MobileNetV3-Large C1 checkpoint, and its FP32 and selective-INT8 ONNX artifacts are packaged under `artifacts/final/` using Git LFS. No raw dataset files, local-path manifests, logs, or generated images are included. AITEX and WFDD redistribution terms were not established in this audit; review [audit/datasets.csv](audit/datasets.csv) before redistributing these model artifacts or using them commercially.
 
 ## Honest limitations and next data
 
