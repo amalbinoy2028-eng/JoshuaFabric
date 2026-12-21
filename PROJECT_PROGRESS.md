@@ -1,3 +1,7 @@
+> Phase 8 is complete as a GPU replay experiment. [Current scores, checkpoints, and resume instructions](TRAINING_HANDOFF.md) supersede the historical entries below.
+
+> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+
 # FabricVision progress
 
 Updated 16 December 2026. This is the current verified handover record.
@@ -54,6 +58,24 @@ Datasets, local manifests, training logs, generated prediction images, and non-s
 
 Still-image training and the current official-split evaluation are complete. C2 has no ONNX export or measured CPU speed; the C1 selective-INT8 model remains the only measured CPU classifier option. No annotated moving-phone video is available, so tracking duplicates, false alerts per clean minute, frame drops, motion coverage, and phone-to-overlay latency remain unmeasured. The 14 eligible BDFD9 Oil Spot examples are too few for a strong stain-generalization claim, and C2 has not been evaluated on a genuinely new source after training. Next, collect separately held-out phone footage and new-source crops, especially small thread/hole defects and unfamiliar clean lookalikes. Treat BDFD9 test results as fixed evidence; do not tune C2 against them.
 
+## Continuous-inspection follow-up · 18 December 2026
+
+- Audited the completed Phase 4 paired detector run and saved the consolidated result in `MODEL_AUDIT_2026-12-18.md`. RF-DETR Nano epoch 7 reached 70.7% IoU .50 recall on 976 development annotations, but alerted on 729/730 clean still images at score .05. Its end-to-end correct supported category count was 229/608. No acceptance gate is established by these still-image scores.
+- Added `scripts/live_inspection.py` as a local camera capture-and-review prototype. It continuously writes a recording and timestamp sidecar on a separate capture worker, analyzes a bounded recent-frame queue, reports skipped frames and basic quality warnings, tracks candidate alerts, and exports event JSON/CSV, evidence images, and printable HTML.
+- The prototype supports the packaged U-Net/PatchCore proposal pipeline with MobileNet C2 and optional Phase 4 Faster R-CNN Mobile or RF-DETR Nano localizers paired with C2. An unpaced Nano run on the 83-frame unlabelled WhatsApp clip produced the recording/report outputs but analyzed only 3/83 frames; that measures no video performance.
+- Removed unused U-Net loading from the Phase 4 live detector modes so only the detector and C2 classifier occupy the inference path. A repeat source-FPS-paced Mobile replay of the same 2.76-second unlabelled clip analyzed 71/83 frames, reported 23.6 processed FPS and 38.9 ms per-frame pipeline p95, and logged 12 skipped frames. It demonstrates the end-to-end artifact path and capture continuity across analysis gaps. Results vary between short repeats; the clip is not an acceptance benchmark and the skipped frames fail the zero-gap requirement. No camera endpoint or labeled phone session was available.
+- The Phase 4 Nano mode also completed a paced smoke run on that clip: 67/83 frames analyzed, 22.3 processed FPS, 48.5 ms per-frame pipeline p95, 16 skipped frames, and two review alerts. The clip has no defect labels, so these are software/throughput diagnostics only.
+- See `LIVE_INSPECTION.md` for setup and limitations. Live recall, precision, AP, classification at event level, false alerts/minute, frame rate, delay, coverage gaps, duplicate rate, and record completeness remain UNVERIFIED. Capture unseen labeled phone sessions before attempting the user’s minimum and ideal gates.
+
 ## GitHub handoff
 
 The source, inventory, requirements, reports, corrected source-class mapping, selected model artifacts, and C2 training/evaluation workflow are published to `https://github.com/amalbinoy2028-eng/JoshuaFabric.git` on branch `main`. The first project commit is `0ff5587`; portable model packaging is in `47fe33b`; the C2 checkpoint and workflow are in `cdbf4a9`. Model files use Git LFS; datasets, local-path manifests, logs, generated images, and non-selected checkpoints remain excluded. AITEX and WFDD redistribution terms are not established in the source audit; review those records before redistributing the derived model artifacts or using them commercially.
+
+## Saved-media validation and hard-negative calibration · 18 December 2026
+
+- The active phase-by-phase checklist is [PROJECT_CHECKLIST.md](PROJECT_CHECKLIST.md). It records current gates, deferred work, and the evidence required to advance each phase.
+- Downloaded Fabric Anomaly Recognition Dataset v1 from its CC BY 4.0 publisher record. ZIP CRC passed; local SHA-256 is `23bbf62946064bd7b062de7005a3dfc9cc5e15caf3d589b060f17d4113757477`. Audit decoded all 2,157 images. The export has 1,354 valid mapped boxes (689 Hole, 665 Broken End); its 842 oil-stain images have no paired boxes, one row is misclassified, and two Broken End images lack labels. Only valid Hole/Broken End boxes entered the group-separated manifests. No byte-identical overlap was found against 23,363 existing project-manifest images. dHash near-matches were not used for splitting because repeated fabric patterns caused false duplicate clusters.
+- Ran the Nano threshold sweep before further detector training. At score 0.05, box recall was 89.2% @ IoU .25 and 70.7% @ .50, while 729/730 known-clean images alerted. The operating cutoff 0.2909 reduced the calibration-clean alerts to 6/643 but still flagged 25/87 challenge-clean images and retained only 49.3% recall @ IoU .25. No tested cutoff reaches the 95% recall target. See `results/phase4_confidence_calibration/nano/`.
+- Mined 642 top-scoring clean-image proposals from the 643-image WFDD calibration subset. The crops and annotated source gallery are under `results/phase4_hard_negatives/nano/`; these are development training examples and are not reused for evaluation.
+- Exported U-Net heatmap/ground-truth overlays for every row in the 7,094-tile expanded test manifest for both the baseline and expanded checkpoints (14,188 overlays). Open `results/verification_gallery/unet/index.html` to filter by model and source.
+- No long detector retraining has started yet. The next detector run is a short hard-negative candidate, selected on development data only, then scored once on the separate downloaded-source test partitions. The stored 83-frame video remains unlabelled, and camera/live-capture validation remains deferred.

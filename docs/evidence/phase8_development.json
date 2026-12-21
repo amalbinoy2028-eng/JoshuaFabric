@@ -1,0 +1,321 @@
+{
+  "roi_normalized": [
+    0.1,
+    0.1,
+    0.9,
+    0.9
+  ],
+  "clean_budget": 7,
+  "scope": "Development only; all spot targets count, including targets outside ROI.",
+  "modes": {
+    "nano_full": {
+      "threshold": 0.18500769138336182,
+      "budget": 7,
+      "clean_images": 147,
+      "clean_alerts": 7,
+      "per_roll": {
+        "Rollo2A": {
+          "flagged": 2,
+          "images": 55
+        },
+        "Rollo4A": {
+          "flagged": 5,
+          "images": 92
+        }
+      },
+      "spot_targets": 449,
+      "tiny_targets": 1,
+      "iou25": 116,
+      "iou50": 66,
+      "tiny_iou25": 0,
+      "roi": null,
+      "fp16": false,
+      "mean_proposal_ms": {
+        "dev_clean_hardneg": 74.6568095186079,
+        "dev_spot": 79.6629376965453
+      },
+      "same_inside_roi_targets": {
+        "threshold": 0.18500769138336182,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 2,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 5,
+            "images": 92
+          }
+        },
+        "spot_targets": 366,
+        "tiny_targets": 1,
+        "iou25": 106,
+        "iou50": 61,
+        "tiny_iou25": 0
+      }
+    },
+    "nano_roi": {
+      "threshold": 0.1911448985338211,
+      "budget": 7,
+      "clean_images": 147,
+      "clean_alerts": 7,
+      "per_roll": {
+        "Rollo2A": {
+          "flagged": 5,
+          "images": 55
+        },
+        "Rollo4A": {
+          "flagged": 2,
+          "images": 92
+        }
+      },
+      "spot_targets": 449,
+      "tiny_targets": 1,
+      "iou25": 106,
+      "iou50": 54,
+      "tiny_iou25": 0,
+      "roi": [
+        0.1,
+        0.1,
+        0.9,
+        0.9
+      ],
+      "fp16": false,
+      "mean_proposal_ms": {
+        "dev_clean_hardneg": 65.19534081920703,
+        "dev_spot": 54.89598691075826
+      },
+      "same_inside_roi_targets": {
+        "threshold": 0.1911448985338211,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 5,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 2,
+            "images": 92
+          }
+        },
+        "spot_targets": 366,
+        "tiny_targets": 1,
+        "iou25": 99,
+        "iou50": 52,
+        "tiny_iou25": 0
+      }
+    },
+    "nano_roi_fp16": {
+      "threshold": 0.1823730617761612,
+      "budget": 7,
+      "clean_images": 147,
+      "clean_alerts": 7,
+      "per_roll": {
+        "Rollo2A": {
+          "flagged": 5,
+          "images": 55
+        },
+        "Rollo4A": {
+          "flagged": 2,
+          "images": 92
+        }
+      },
+      "spot_targets": 449,
+      "tiny_targets": 1,
+      "iou25": 109,
+      "iou50": 56,
+      "tiny_iou25": 0,
+      "roi": [
+        0.1,
+        0.1,
+        0.9,
+        0.9
+      ],
+      "fp16": true,
+      "mean_proposal_ms": {
+        "dev_clean_hardneg": 54.33719797094739,
+        "dev_spot": 56.42013769311567
+      },
+      "same_inside_roi_targets": {
+        "threshold": 0.1823730617761612,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 5,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 2,
+            "images": 92
+          }
+        },
+        "spot_targets": 366,
+        "tiny_targets": 1,
+        "iou25": 102,
+        "iou50": 54,
+        "tiny_iou25": 0
+      }
+    },
+    "mobile_full": {
+      "threshold": 0.15957553684711456,
+      "budget": 7,
+      "clean_images": 147,
+      "clean_alerts": 7,
+      "per_roll": {
+        "Rollo2A": {
+          "flagged": 2,
+          "images": 55
+        },
+        "Rollo4A": {
+          "flagged": 5,
+          "images": 92
+        }
+      },
+      "spot_targets": 449,
+      "tiny_targets": 1,
+      "iou25": 71,
+      "iou50": 37,
+      "tiny_iou25": 0,
+      "roi": null,
+      "fp16": false,
+      "mean_proposal_ms": {
+        "dev_clean_hardneg": 40.74149795326398,
+        "dev_spot": 76.52891152026376
+      },
+      "same_inside_roi_targets": {
+        "threshold": 0.15957553684711456,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 2,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 5,
+            "images": 92
+          }
+        },
+        "spot_targets": 366,
+        "tiny_targets": 1,
+        "iou25": 64,
+        "iou50": 35,
+        "tiny_iou25": 0
+      }
+    },
+    "mobile_roi": {
+      "threshold": 0.02338433265686035,
+      "budget": 7,
+      "clean_images": 147,
+      "clean_alerts": 7,
+      "per_roll": {
+        "Rollo2A": {
+          "flagged": 3,
+          "images": 55
+        },
+        "Rollo4A": {
+          "flagged": 4,
+          "images": 92
+        }
+      },
+      "spot_targets": 449,
+      "tiny_targets": 1,
+      "iou25": 130,
+      "iou50": 68,
+      "tiny_iou25": 0,
+      "roi": [
+        0.1,
+        0.1,
+        0.9,
+        0.9
+      ],
+      "fp16": false,
+      "mean_proposal_ms": {
+        "dev_clean_hardneg": 54.43766597756596,
+        "dev_spot": 55.76418220499501
+      },
+      "same_inside_roi_targets": {
+        "threshold": 0.02338433265686035,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 3,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 4,
+            "images": 92
+          }
+        },
+        "spot_targets": 366,
+        "tiny_targets": 1,
+        "iou25": 119,
+        "iou50": 65,
+        "tiny_iou25": 0
+      }
+    },
+    "mobile_roi_fp16": {
+      "threshold": 0.02380266785621643,
+      "budget": 7,
+      "clean_images": 147,
+      "clean_alerts": 7,
+      "per_roll": {
+        "Rollo2A": {
+          "flagged": 4,
+          "images": 55
+        },
+        "Rollo4A": {
+          "flagged": 3,
+          "images": 92
+        }
+      },
+      "spot_targets": 449,
+      "tiny_targets": 1,
+      "iou25": 130,
+      "iou50": 69,
+      "tiny_iou25": 0,
+      "roi": [
+        0.1,
+        0.1,
+        0.9,
+        0.9
+      ],
+      "fp16": true,
+      "mean_proposal_ms": {
+        "dev_clean_hardneg": 75.30579047569005,
+        "dev_spot": 72.23045863686568
+      },
+      "same_inside_roi_targets": {
+        "threshold": 0.02380266785621643,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 4,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 3,
+            "images": 92
+          }
+        },
+        "spot_targets": 366,
+        "tiny_targets": 1,
+        "iou25": 119,
+        "iou50": 66,
+        "tiny_iou25": 0
+      }
+    }
+  },
+  "mobile_internal_score_floor": 0.001
+}

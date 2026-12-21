@@ -63,12 +63,12 @@ def install_c1_weights(model, checkpoint_path):
 
 
 @torch.inference_mode()
-def collect(model, loader):
+def collect(model, loader, device="cuda"):
     model.eval()
     labels, predictions, confidences, domains = [], [], [], []
     for image, target, indices in loader:
-        image = normalized(image, "cuda")
-        with torch.autocast("cuda"):
+        image = normalized(image, device)
+        with torch.autocast("cuda", enabled=str(device).startswith("cuda")):
             probabilities = model(image).float().softmax(1)
         confidence, prediction = probabilities.max(1)
         labels.extend(target.tolist())
@@ -153,20 +153,34 @@ def main():
     parser.add_argument("--manifest-dir", type=Path, default=Path("manifests/classifier_c2_unknown"))
     parser.add_argument("--init-checkpoint", type=Path,
                         default=Path("artifacts/final/mobilenet_v3_large_c1_tilda.pt"))
+    parser.add_argument("--architecture", choices=["mobilenet_v3_large", "efficientnet_b0"],
+                        default="mobilenet_v3_large")
+    parser.add_argument("--imagenet-pretrained", action="store_true",
+                        help="Initialize an alternate backbone from its documented torchvision ImageNet weights")
     parser.add_argument("--output-dir", type=Path, default=Path("models/classifier_mnv3_large_c2_unknown"))
     parser.add_argument("--epochs", type=int, default=12)
     parser.add_argument("--batch", type=int, default=24)
     parser.add_argument("--eval-batch", type=int, default=64)
+    parser.add_argument("--workers", type=int, default=4,
+                        help="Data-loading workers for crop decoding and augmentation")
     parser.add_argument("--patience", type=int, default=4)
     parser.add_argument("--freeze-epochs", type=int, default=1)
     parser.add_argument("--learning-rate", type=float, default=0.00015)
     parser.add_argument("--backbone-lr", type=float, default=0.00002)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--resume-lr-factor", type=float, default=1.0,
+                        help="Scale saved optimizer learning rates after resume (for example 0.5)")
+    parser.add_argument("--steps-per-epoch", type=int,
+                        help="Fix optimizer steps per epoch while comparing data mixes")
+    parser.add_argument("--sampler", choices=["class", "source-class"], default="class",
+                        help="Balance classes (default) or each source × class group")
     args = parser.parse_args()
 
     if not torch.cuda.is_available():
         raise RuntimeError("C2 training requires CUDA on the configured environment")
+    if not 0 < args.resume_lr_factor <= 1:
+        parser.error("--resume-lr-factor must be in (0, 1]")
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -177,7 +191,11 @@ def main():
     # and threshold have been frozen and the separate evaluator is run.
     records = {split: read_rows(args.manifest_dir / f"{split}_manifest.csv")
                for split in ("train", "val")}
-    train_counts = Counter(row[3] for row in records["train"])
+    if args.sampler == "source-class":
+        sample_groups = [(row[4], row[3]) for row in records["train"]]
+    else:
+        sample_groups = [row[3] for row in records["train"]]
+    sample_counts = Counter(sample_groups)
     for split, rows in records.items():
         missing = [row[0] for row in rows if not Path(row[0]).is_file()]
         if missing:
@@ -188,7 +206,8 @@ def main():
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     best_path, last_path = args.output_dir / "best.pt", args.output_dir / "last.pt"
-    model = make_model(False, False, "mobilenet_v3_large", num_classes=4)
+    use_imagenet = bool(args.imagenet_pretrained and not args.resume)
+    model = make_model(False, use_imagenet, args.architecture, num_classes=4)
     model = model.cuda().to(memory_format=torch.channels_last)
     head_ids = {id(parameter) for parameter in classifier_head(model).parameters()}
     backbone = [parameter for parameter in model.parameters() if id(parameter) not in head_ids]
@@ -202,8 +221,13 @@ def main():
         if not last_path.is_file():
             raise FileNotFoundError(f"Cannot resume without {last_path}")
         checkpoint = torch.load(last_path, map_location="cpu", weights_only=True)
+        saved_architecture = checkpoint.get("architecture", args.architecture)
+        if saved_architecture != args.architecture:
+            raise ValueError(f"Resume architecture {saved_architecture} does not match {args.architecture}")
         model.load_state_dict(checkpoint["model"])
         optimizer.load_state_dict(checkpoint["optimizer"])
+        for group in optimizer.param_groups:
+            group["lr"] *= args.resume_lr_factor
         scaler.load_state_dict(checkpoint["scaler"])
         start_epoch = checkpoint["epoch"]
         best = checkpoint["best"]
@@ -211,47 +235,74 @@ def main():
     else:
         if last_path.exists() or best_path.exists():
             raise FileExistsError(f"Output already contains C2 checkpoints: {args.output_dir}; choose another directory or --resume")
-        c1 = install_c1_weights(model, args.init_checkpoint)
+        if args.architecture == "mobilenet_v3_large":
+            c1 = install_c1_weights(model, args.init_checkpoint)
+        elif not args.imagenet_pretrained:
+            raise ValueError("The EfficientNet-B0 challenger requires --imagenet-pretrained")
         start_epoch, best, history = 0, -1.0, []
 
     train_dataset = Fabric(records["train"], False, True)
     val_dataset = Fabric(records["val"], False, False)
-    class_weights = [1.0 / train_counts[row[3]] for row in records["train"]]
-    sampler = WeightedRandomSampler(class_weights, len(class_weights), replacement=True,
-                                    generator=torch.Generator().manual_seed(args.seed))
+    weights = [1.0 / sample_counts[group] for group in sample_groups]
+    if args.steps_per_epoch is not None and args.steps_per_epoch < 1:
+        parser.error("--steps-per-epoch must be positive")
+    sample_count = (args.steps_per_epoch * args.batch
+                    if args.steps_per_epoch is not None else len(weights))
+    sampler = WeightedRandomSampler(weights, sample_count, replacement=True,
+                                    generator=torch.Generator().manual_seed(
+                                        args.seed + (start_epoch if args.resume else 0)))
+    if args.workers < 0:
+        parser.error("--workers cannot be negative")
+    loader_options = {
+        "pin_memory": True,
+        "num_workers": args.workers,
+        "persistent_workers": args.workers > 0,
+    }
+    if args.workers > 0:
+        loader_options["prefetch_factor"] = 2
     train_loader = DataLoader(train_dataset, batch_size=args.batch, sampler=sampler,
-                              pin_memory=True, num_workers=0)
+                              **loader_options)
     val_loader = DataLoader(val_dataset, batch_size=args.eval_batch, shuffle=False,
-                            pin_memory=True, num_workers=0)
+                            **loader_options)
 
     config = {
         "task": "four-outcome crop classification",
-        "architecture": "mobilenet_v3_large",
+        "architecture": args.architecture,
         "classes": CLASSES,
         "seed": args.seed,
+        "data_loader_workers": args.workers,
         "manifest_dir": str(args.manifest_dir),
-        "initial_checkpoint": str(args.init_checkpoint),
+        "initial_checkpoint": (str(args.init_checkpoint) if args.architecture == "mobilenet_v3_large" else None),
+        "pretrained_weights": ("MobileNetV3-Large C1 project checkpoint" if args.architecture == "mobilenet_v3_large"
+                               else "torchvision EfficientNet_B0_Weights.IMAGENET1K_V1"),
         "epochs_requested": args.epochs,
         "batch": args.batch,
         "eval_batch": args.eval_batch,
+        "sampler": args.sampler,
+        "steps_per_epoch": len(train_loader),
         "learning_rate": args.learning_rate,
         "backbone_learning_rate": args.backbone_lr,
+        "resume_lr_factor": args.resume_lr_factor,
         "head_only_epochs": args.freeze_epochs,
-        "balanced_sampling": "inverse frequency across the four class labels",
+        "balanced_sampling": ("inverse frequency across source × class groups" if args.sampler == "source-class"
+                               else "inverse frequency across the four class labels"),
         "image_size": 160,
         "normalization_mean": [0.485, 0.456, 0.406],
         "normalization_std": [0.229, 0.224, 0.225],
         "epoch_selection": "validation macro-F1 across all four classes",
         "review_threshold_selection": "lowest validation threshold with >=90% accepted-known accuracy and >=90% unknown review recall; else 0.90",
         "test_policy": "test manifest is not read by the trainer; use the separate evaluator after checkpoint selection",
-        "training_label_counts": {CLASSES[key]: value for key, value in sorted(train_counts.items())},
+        "training_sample_group_counts": {
+            (f"{key[0]} / {CLASSES[key[1]]}" if isinstance(key, tuple) else CLASSES[key]): value
+            for key, value in sorted(sample_counts.items(), key=lambda item: str(item[0]))
+        },
     }
     (args.output_dir / "model_config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
 
     for epoch in range(start_epoch, args.epochs):
         model.train()
         head_only = epoch < args.freeze_epochs
-        configure_classifier_epoch(model, "mobilenet_v3_large", head_only)
+        configure_classifier_epoch(model, args.architecture, head_only)
         if head_only:
             model.features.eval()
         loss_sum = 0.0
@@ -280,12 +331,13 @@ def main():
             save_atomic({
                 "model": model.state_dict(), "threshold": threshold, "epoch": epoch + 1,
                 "validation": validation, "classes": CLASSES,
-                "architecture": "mobilenet_v3_large", "seed": args.seed,
-                "initial_checkpoint": str(args.init_checkpoint),
+                "architecture": args.architecture, "seed": args.seed,
+                "initial_checkpoint": (str(args.init_checkpoint) if args.architecture == "mobilenet_v3_large" else None),
             }, best_path)
         save_atomic({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                      "scaler": scaler.state_dict(), "epoch": epoch + 1,
-                     "best": best, "history": history}, last_path)
+                     "best": best, "history": history,
+                     "architecture": args.architecture}, last_path)
         print(history[-1], flush=True)
         best_epoch = max(history, key=lambda item: item["validation_macro_f1"])["epoch"]
         if epoch + 1 >= 4 and epoch + 1 - best_epoch >= args.patience:
@@ -296,14 +348,16 @@ def main():
     model.load_state_dict(winner["model"])
     final_validation = winner["validation"]
     report = {
-        "task": "mobilenet_v3_large_c2_unknown",
+        "task": "four_outcome_c2_unknown_review",
         "architecture": winner["architecture"],
         "classes": CLASSES,
         "best_epoch": winner["epoch"],
         "threshold": winner["threshold"],
-        "initial_checkpoint": str(args.init_checkpoint),
+        "initial_checkpoint": (str(args.init_checkpoint) if args.architecture == "mobilenet_v3_large" else None),
         "manifest_dir": str(args.manifest_dir),
         "crop_counts": {split: len(rows) for split, rows in records.items()},
+        "sampler": args.sampler,
+        "steps_per_epoch": len(train_loader),
         "validation": final_validation,
         "test": {"status": "deferred; run scripts/evaluate_classifier_c2_unknown.py after freezing this checkpoint"},
         "history": history,

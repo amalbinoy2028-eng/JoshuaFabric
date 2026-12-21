@@ -1,0 +1,16 @@
+{
+  "ious": {
+    "0.1": 141,
+    "0.25": 117,
+    "0.5": 67,
+    "0.75": 13
+  },
+  "categories": {
+    "below confidence cutoff": 79,
+    "overlap below IoU .50": 119,
+    "no nearby post-NMS top-20 proposal": 183,
+    "matched": 67,
+    "one prediction shared by multiple truths": 1
+  },
+  "truths": 449
+}

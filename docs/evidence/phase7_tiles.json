@@ -1,0 +1,395 @@
+{
+  "checkpoint_sha256": "f6e79615bf7ac736604bc735aa47daa12eeab5c0ad79d75f73357563b67647c7",
+  "ms_per_image_by_split": {
+    "dev_spot": 310.2382434555208,
+    "dev_clean_hardneg": 241.32033945599787,
+    "dev_positive": 121.13593236840404
+  },
+  "peak_cuda_mb": 283.928576,
+  "modes": {
+    "full": {
+      "1": {
+        "threshold": 0.27029529213905334,
+        "budget": 1,
+        "clean_images": 147,
+        "clean_alerts": 1,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 1,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 0,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 73,
+        "iou50": 38,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.27029529213905334,
+          "budget": 1,
+          "clean_images": 147,
+          "clean_alerts": 1,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 1,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 0,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 460,
+          "iou50": 358,
+          "tiny_iou25": 8
+        }
+      },
+      "3": {
+        "threshold": 0.2515462636947632,
+        "budget": 3,
+        "clean_images": 147,
+        "clean_alerts": 3,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 1,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 2,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 79,
+        "iou50": 43,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.2515462636947632,
+          "budget": 3,
+          "clean_images": 147,
+          "clean_alerts": 3,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 1,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 2,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 494,
+          "iou50": 388,
+          "tiny_iou25": 10
+        }
+      },
+      "7": {
+        "threshold": 0.1845301240682602,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 2,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 5,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 116,
+        "iou50": 66,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.1845301240682602,
+          "budget": 7,
+          "clean_images": 147,
+          "clean_alerts": 7,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 2,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 5,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 607,
+          "iou50": 475,
+          "tiny_iou25": 14
+        }
+      }
+    },
+    "tiles": {
+      "1": {
+        "threshold": 0.3099272847175598,
+        "budget": 1,
+        "clean_images": 147,
+        "clean_alerts": 1,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 0,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 1,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 49,
+        "iou50": 18,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.3099272847175598,
+          "budget": 1,
+          "clean_images": 147,
+          "clean_alerts": 1,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 0,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 1,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 389,
+          "iou50": 225,
+          "tiny_iou25": 12
+        }
+      },
+      "3": {
+        "threshold": 0.2544073164463043,
+        "budget": 3,
+        "clean_images": 147,
+        "clean_alerts": 3,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 2,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 1,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 68,
+        "iou50": 28,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.2544073164463043,
+          "budget": 3,
+          "clean_images": 147,
+          "clean_alerts": 3,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 2,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 1,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 470,
+          "iou50": 278,
+          "tiny_iou25": 15
+        }
+      },
+      "7": {
+        "threshold": 0.2289992719888687,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 3,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 4,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 80,
+        "iou50": 29,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.2289992719888687,
+          "budget": 7,
+          "clean_images": 147,
+          "clean_alerts": 7,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 3,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 4,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 506,
+          "iou50": 301,
+          "tiny_iou25": 16
+        }
+      }
+    },
+    "fusion": {
+      "1": {
+        "threshold": 0.3099272847175598,
+        "budget": 1,
+        "clean_images": 147,
+        "clean_alerts": 1,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 0,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 1,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 69,
+        "iou50": 27,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.3099272847175598,
+          "budget": 1,
+          "clean_images": 147,
+          "clean_alerts": 1,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 0,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 1,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 490,
+          "iou50": 359,
+          "tiny_iou25": 13
+        }
+      },
+      "3": {
+        "threshold": 0.27029529213905334,
+        "budget": 3,
+        "clean_images": 147,
+        "clean_alerts": 3,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 2,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 1,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 90,
+        "iou50": 41,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.27029529213905334,
+          "budget": 3,
+          "clean_images": 147,
+          "clean_alerts": 3,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 2,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 1,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 547,
+          "iou50": 410,
+          "tiny_iou25": 14
+        }
+      },
+      "7": {
+        "threshold": 0.2515462636947632,
+        "budget": 7,
+        "clean_images": 147,
+        "clean_alerts": 7,
+        "per_roll": {
+          "Rollo2A": {
+            "flagged": 3,
+            "images": 55
+          },
+          "Rollo4A": {
+            "flagged": 4,
+            "images": 92
+          }
+        },
+        "spot_targets": 449,
+        "tiny_targets": 1,
+        "iou25": 99,
+        "iou50": 48,
+        "tiny_iou25": 0,
+        "broad": {
+          "threshold": 0.2515462636947632,
+          "budget": 7,
+          "clean_images": 147,
+          "clean_alerts": 7,
+          "per_roll": {
+            "Rollo2A": {
+              "flagged": 3,
+              "images": 55
+            },
+            "Rollo4A": {
+              "flagged": 4,
+              "images": 92
+            }
+          },
+          "spot_targets": 976,
+          "tiny_targets": 36,
+          "iou25": 582,
+          "iou50": 439,
+          "tiny_iou25": 17
+        }
+      }
+    }
+  }
+}

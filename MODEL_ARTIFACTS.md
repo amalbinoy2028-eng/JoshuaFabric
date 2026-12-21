@@ -1,3 +1,5 @@
+> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+
 # Selected model artifacts
 
 The files below are the selected still-image model artifacts for this project. They are stored with Git LFS so a clone can retrieve the weights without including datasets, local manifests, training logs, or generated result images. They are copies of the selected local checkpoints; the original training outputs remain untouched.

@@ -1,0 +1,52 @@
+{
+  "test_manifest_sha256": "df2fc3a3d311e22c32fb5c71134ec7db4c6cbb414afb95b4064dde1cb1da6bcd",
+  "configuration": {
+    "models": {
+      "Frozen Nano": {
+        "checkpoint": "runs\\phase4\\nano\\best.pt",
+        "sha256": "5d9f49ddcf40dd32a18f83a00d5f532b37dcd88a1df0b9a9ea78490bb1022b59",
+        "threshold": 0.2572435140609741
+      },
+      "Frozen Mobile": {
+        "checkpoint": "runs\\phase4\\mobile\\best.pt",
+        "sha256": "aabab917e522aa8c83f7de71193745d4dae0b0cc3ec21a574357eefc700272cd",
+        "threshold": 0.1597289741039276
+      },
+      "stain_pattern epoch1": {
+        "checkpoint": "runs\\phase6_rolls\\stain_pattern\\epoch1.pt",
+        "sha256": "f6e79615bf7ac736604bc735aa47daa12eeab5c0ad79d75f73357563b67647c7",
+        "threshold": 0.18443557620048523
+      }
+    },
+    "classifier": "models\\experiments\\classifier_c2_d0_resume36\\best.pt",
+    "classifier_sha256": "bd033f6b4ffda65e10e704879d88a76820f892c00260624173c69c44feeea469",
+    "selection": "Development scores only, at 7/147 clean images alerted. No test-based selection."
+  },
+  "scope": "Official held-out originals, same FabricSpot source as development. Broad spot annotations are a stain proxy. No clean set, box exhaustiveness audit, or event ground truth.",
+  "models": {
+    "Frozen Nano": {
+      "targets": 535,
+      "images": 148,
+      "localized_iou25": 46,
+      "localized_iou50": 27,
+      "localized_and_named_stain": 17,
+      "localized_review": 7
+    },
+    "Frozen Mobile": {
+      "targets": 535,
+      "images": 148,
+      "localized_iou25": 41,
+      "localized_iou50": 22,
+      "localized_and_named_stain": 17,
+      "localized_review": 5
+    },
+    "stain_pattern epoch1": {
+      "targets": 535,
+      "images": 148,
+      "localized_iou25": 69,
+      "localized_iou50": 41,
+      "localized_and_named_stain": 30,
+      "localized_review": 9
+    }
+  }
+}

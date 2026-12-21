@@ -1,0 +1,26 @@
+{
+  "fabric stain.mp4": {
+    "sha256": "e65c5fbb2f41eba6fde4bf40056a1f14bb39301d9a0e62b2ade8abe2aefe9d54",
+    "width": 478,
+    "height": 850,
+    "frames": 324,
+    "fps": 29.95537512019132,
+    "duration_s": 10.816088888888888
+  },
+  "pant dirt.mp4": {
+    "sha256": "502f8011775bcedb0f5ad3475a8e023b39b2e29b1e4f9111ab168a8425386050",
+    "width": 474,
+    "height": 850,
+    "frames": 135,
+    "fps": 24.015369836695484,
+    "duration_s": 5.6214
+  },
+  "shirt ink.mp4": {
+    "sha256": "00368dfcd32bc3ca0aff3bffc9c46761f0a26e3cab943718677b78c0479efe8b",
+    "width": 478,
+    "height": 850,
+    "frames": 83,
+    "fps": 30.048753801348372,
+    "duration_s": 2.7621777777777776
+  }
+}

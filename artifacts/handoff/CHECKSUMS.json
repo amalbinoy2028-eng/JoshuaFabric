@@ -1,0 +1,52 @@
+{
+  "runs/phase4/nano/best.pt": {
+    "file": "nano-phase4-epoch7.pt",
+    "sha256": "5d9f49ddcf40dd32a18f83a00d5f532b37dcd88a1df0b9a9ea78490bb1022b59",
+    "bytes": 175959957
+  },
+  "runs/phase4/mobile/best.pt": {
+    "file": "mobile-phase4-epoch7.pt",
+    "sha256": "aabab917e522aa8c83f7de71193745d4dae0b0cc3ec21a574357eefc700272cd",
+    "bytes": 192159519
+  },
+  "runs/phase6_rolls/stain_pattern/epoch1.pt": {
+    "file": "nano-phase6-reference.pt",
+    "sha256": "f6e79615bf7ac736604bc735aa47daa12eeab5c0ad79d75f73357563b67647c7",
+    "bytes": 175959893
+  },
+  "control/resume-source.pt": {
+    "file": "nano-phase7-control-resume.pt",
+    "sha256": "e12ae30e65cd20a390c725a3536df9b2a8cf7525bd71ad6cec603d62644b715b",
+    "bytes": 175959893
+  },
+  "small_spot/resume-source.pt": {
+    "file": "nano-phase7-small-spot-resume.pt",
+    "sha256": "a90ed7b24345e401bf5f2e316669984da16d0de9ee1d491c37c0888d1cfdd21c",
+    "bytes": 175959893
+  },
+  "models/experiments/classifier_c2_d0_resume36/best.pt": {
+    "file": "c2-d0.pt",
+    "sha256": "bd033f6b4ffda65e10e704879d88a76820f892c00260624173c69c44feeea469",
+    "bytes": 17039695
+  },
+  "models/experiments/classifier_c2_d1_garment_resume24/best.pt": {
+    "file": "c2-d1.pt",
+    "sha256": "a8ec83e1cafcc2ddf27dac41dacc1b483448c78c22e94c46558f9e4ca17977c8",
+    "bytes": 17039695
+  },
+  "runs/phase8/efficientad/efficientad_s_pilot.pt": {
+    "file": "efficientad-phase8-pilot.pt",
+    "sha256": "f3e60a416614c524826caa8f0f85ccceaabc8886207ae91bfa89d86ef7e43104",
+    "bytes": 32252973
+  },
+  "models/experiments/classifier_c2_d0_resume36/last.pt": {
+    "file": "c2-d0-continuation.pt",
+    "sha256": "fcd1f8d917e1f2bdaf61afd3afce7402cf8f692c9195611196f2a31248ea35ad",
+    "bytes": 34562647
+  },
+  "models/experiments/classifier_c2_d1_garment_resume24/last.pt": {
+    "file": "c2-d1-continuation.pt",
+    "sha256": "5947bf0b30f62aef051626d2cdd31a47afea8dfd3973dc730a4e853d58916f0b",
+    "bytes": 34560727
+  }
+}

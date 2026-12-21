@@ -15,6 +15,14 @@ audit/*
 models/
 logs/
 results/
+/runs/
+/video/*
+!/video/README.md
+!/video/fabric stain.mp4
+!/video/pant dirt.mp4
+!/video/shirt ink.mp4
+/defect video.mp4
+/prompt.md.txt
 
 # Split manifests contain absolute local data paths. Keep only the public class mapping.
 manifests/*

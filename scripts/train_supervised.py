@@ -229,6 +229,10 @@ def main():
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--eval-batch", type=int)
     parser.add_argument("--patience", type=int, default=3)
+    parser.add_argument("--steps-per-epoch", type=int,
+                        help="Fix optimizer steps per epoch while comparing data mixes")
+    parser.add_argument("--sampler", choices=["label", "source-label"], default="label",
+                        help="Balance binary labels (default) or each source × label group")
     parser.add_argument("--reuse-manifests", action="store_true")
     parser.add_argument("--manifest-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
@@ -278,9 +282,17 @@ def main():
             writer.writerow(["path", "crop", "masks", "label", "dataset"])
             writer.writerows((source, json.dumps(box), json.dumps(masks), label, dataset)
                              for source, box, masks, label, dataset in rows)
-    counts = Counter(row[3] for row in records["train"])
-    weights = [1 / counts[row[3]] for row in records["train"]]
-    sampler = WeightedRandomSampler(weights, len(weights))
+    if args.sampler == "source-label":
+        counts = Counter((row[4], row[3]) for row in records["train"])
+        weights = [1 / counts[row[4], row[3]] for row in records["train"]]
+    else:
+        counts = Counter(row[3] for row in records["train"])
+        weights = [1 / counts[row[3]] for row in records["train"]]
+    if args.steps_per_epoch is not None and args.steps_per_epoch < 1:
+        parser.error("--steps-per-epoch must be positive")
+    sample_count = (args.steps_per_epoch * args.batch
+                    if args.steps_per_epoch is not None else len(weights))
+    sampler = WeightedRandomSampler(weights, sample_count, replacement=True)
     loaders = {key: DataLoader(Fabric(rows, segment, key == "train"),
                                batch_size=args.batch if key == "train" else (args.eval_batch or args.batch),
                                sampler=sampler if key == "train" else None, pin_memory=True)
@@ -323,6 +335,7 @@ def main():
               "seed": 42, "manifest_dir": str(args.manifest_dir or path),
               "initial_checkpoint": str(args.init_checkpoint) if args.init_checkpoint else None,
               "epochs_requested": args.epochs, "batch": args.batch,
+              "sampler": args.sampler, "steps_per_epoch": len(loaders["train"]),
               "learning_rate": args.learning_rate, "backbone_learning_rate": args.backbone_lr,
               "classifier_head_only_epochs": args.freeze_epochs if not segment else 0,
               "classes": CLASSES if not segment else ["background", "defect"],
@@ -392,6 +405,7 @@ def main():
     report = {"task": args.task, "threshold": winner["threshold"], "best_epoch": winner["epoch"],
               "architecture": winner.get("architecture", "unet_resnet34" if segment else "mobilenet_v3_small"),
               "tile_or_crop_counts": {key: len(rows) for key, rows in records.items()},
+              "sampler": args.sampler, "steps_per_epoch": len(loaders["train"]),
               "manifest_dir": str(args.manifest_dir) if args.manifest_dir else None,
               "initial_checkpoint": str(args.init_checkpoint) if args.init_checkpoint else None,
               "validation": winner["validation"], "test": test, "history": history}

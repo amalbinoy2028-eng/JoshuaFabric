@@ -1,0 +1,1 @@
+This branch contains the Phase 8 source, score evidence, original test-only clips and reproducibility manifest. New checkpoint binaries are on the full handoff branch when its Git LFS upload has completed. If needed, transfer artifacts/handoff privately from the training device.

@@ -1,0 +1,50 @@
+{
+  "replay/mobile_full": {
+    "clips": 3,
+    "frames": 542,
+    "analyzed": 157,
+    "skipped": 385,
+    "min_fps": 6.04,
+    "max_fps": 12.53
+  },
+  "replay/mobile_roi": {
+    "clips": 3,
+    "frames": 542,
+    "analyzed": 56,
+    "skipped": 486,
+    "min_fps": 1.87,
+    "max_fps": 3.27
+  },
+  "replay/nano_full": {
+    "clips": 3,
+    "frames": 542,
+    "analyzed": 132,
+    "skipped": 410,
+    "min_fps": 0.91,
+    "max_fps": 7.48
+  },
+  "replay/nano_roi": {
+    "clips": 3,
+    "frames": 542,
+    "analyzed": 170,
+    "skipped": 372,
+    "min_fps": 1.92,
+    "max_fps": 11.17
+  },
+  "replay_warm/mobile_roi": {
+    "clips": 3,
+    "frames": 542,
+    "analyzed": 161,
+    "skipped": 381,
+    "min_fps": 6.85,
+    "max_fps": 11.25
+  },
+  "replay_warm/nano_roi": {
+    "clips": 3,
+    "frames": 542,
+    "analyzed": 271,
+    "skipped": 271,
+    "min_fps": 12.33,
+    "max_fps": 13.67
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "reference_full": {
+    "spot_targets": 449,
+    "localized_iou50": 66,
+    "localized_and_named_stain": 39,
+    "localized_and_review": 20,
+    "clean_images": 147,
+    "clean_proposal_frames": 7,
+    "clean_stain_named_frames": 2
+  },
+  "reference_tiles": {
+    "spot_targets": 449,
+    "localized_iou50": 29,
+    "localized_and_named_stain": 24,
+    "localized_and_review": 3,
+    "clean_images": 147,
+    "clean_proposal_frames": 7,
+    "clean_stain_named_frames": 1
+  },
+  "reference_fusion": {
+    "spot_targets": 449,
+    "localized_iou50": 48,
+    "localized_and_named_stain": 32,
+    "localized_and_review": 11,
+    "clean_images": 147,
+    "clean_proposal_frames": 7,
+    "clean_stain_named_frames": 1
+  },
+  "control": {
+    "spot_targets": 449,
+    "localized_iou50": 68,
+    "localized_and_named_stain": 42,
+    "localized_and_review": 19,
+    "clean_images": 147,
+    "clean_proposal_frames": 7,
+    "clean_stain_named_frames": 2
+  },
+  "small_spot": {
+    "spot_targets": 449,
+    "localized_iou50": 36,
+    "localized_and_named_stain": 20,
+    "localized_and_review": 14,
+    "clean_images": 147,
+    "clean_proposal_frames": 7,
+    "clean_stain_named_frames": 5
+  },
+  "mobile": {
+    "spot_targets": 449,
+    "localized_iou50": 40,
+    "localized_and_named_stain": 27,
+    "localized_and_review": 11,
+    "clean_images": 147,
+    "clean_proposal_frames": 7,
+    "clean_stain_named_frames": 7
+  }
+}

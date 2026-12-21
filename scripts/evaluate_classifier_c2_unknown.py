@@ -31,7 +31,8 @@ def main():
     missing = [row[0] for row in rows if not Path(row[0]).is_file()]
     if missing:
         raise FileNotFoundError(f"Test manifest has {len(missing)} missing files; first: {missing[0]}")
-    model = make_model(False, False, "mobilenet_v3_large", num_classes=4).cuda()
+    architecture = checkpoint.get("architecture", "mobilenet_v3_large")
+    model = make_model(False, False, architecture, num_classes=4).cuda()
     model.load_state_dict(checkpoint["model"], strict=True)
     loader = DataLoader(Fabric(rows, False, False), batch_size=args.batch, shuffle=False,
                         pin_memory=True, num_workers=0)

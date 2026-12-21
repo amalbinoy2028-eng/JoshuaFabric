@@ -1,3 +1,5 @@
+> [Phase 8 training handoff](TRAINING_HANDOFF.md) has current scores, portable resume checkpoints and setup instructions. [Phase 8 report](docs/PHASE8_REPORT.md) and [inspection targets](INSPECTION_GOAL.md) describe the measured results and remaining phone validation.
+
 # JoshuaFabric
 
 FabricVision is a research project for spotting fabric irregularities in images. It combines three models with different jobs:
@@ -8,7 +10,7 @@ FabricVision is a research project for spotting fabric irregularities in images.
 
 These models are adapted research components. The results below are measurements on the data described in the inventory, not claims of universal defect coverage or live production readiness.
 
-## Verified status · 16 December 2026
+## Baseline model scores · 16 December 2026
 
 - **PatchCore:** V4 is the current best local checkpoint. On the shared 2,032-image validation set it reached 84.43% F1, versus 76.11% for V3. It is slower (14.40 ms/image GPU versus 6.13 ms). The best V5 candidate reached 82.86% F1, so it did not replace V4. On the reserved 3,207-image test, V4 reached 74.88% F1 and a 9.29% clean-image false-positive rate. AITEX had been used during development, so that test is not fully independent.
 - **U-Net:** the retained baseline reached 54.85% Dice on its existing test report. A four-epoch experiment adding more polygon data improved FabriD localization but regressed AITEX, RAW-FABRID, and WFDD. In the U-Net + C2 full-image check it matched only 156/930 annotated crop windows and emitted 27,616 regions, so localization remains the main pipeline failure.
@@ -17,6 +19,16 @@ These models are adapted research components. The results below are measurements
 - **Live phone scanning:** not validated. No held-out annotated phone video was available.
 
 See [MODEL_REPORT.md](MODEL_REPORT.md) for the detailed comparison and limitations, [MODEL_ARTIFACTS.md](MODEL_ARTIFACTS.md) for the packaged models and checksums, [audit/datasets.csv](audit/datasets.csv) for the data inventory, and [audit/research_sources.md](audit/research_sources.md) for source and code provenance.
+
+## Current development update · 18 December 2026
+
+- **RF-DETR Nano calibration:** at confidence 0.05 it recalls 89.2% of development boxes at IoU .25 while alerting on 729/730 known-clean images. The development cutoff 0.2909 reduces calibration-clean image alerts to 6/643 but still flags 25/87 separate clean challenge images and retains only 49.3% box recall. No threshold reaches the 95% recall target.
+- **Hard-negative mining:** 642 high-scoring proposals were cropped from known-clean development images. They are prepared for a short follow-up candidate only; they are no longer evaluation examples.
+- **Heatmaps:** the U-Net test gallery includes overlays for every row in the 7,094-tile expanded test manifest for both baseline and expanded checkpoints. Open [all 14,188 U-Net heatmaps](results/verification_gallery/unet/index.html). The baseline remains the selected mask model.
+- **New data:** Fabric Anomaly Recognition Dataset v1 has been downloaded and audited. Its 842 oil-stain photos have no paired localization labels in the archive export, so they are excluded from boxed training. See [its audit report](audit/fabric_anomaly_v1.json) and group-separated manifests under `manifests/fabric_anomaly_v1/`.
+- **Live camera:** deferred. Current video work is offline and unlabeled media is used only for processing/coverage checks.
+
+Track all phases, blockers, and acceptance gates in [PROJECT_CHECKLIST.md](PROJECT_CHECKLIST.md). The full current audit is in [MODEL_AUDIT_2026-12-18.md](MODEL_AUDIT_2026-12-18.md).
 
 ## Start locally
 
@@ -36,6 +48,17 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .\.venv\Scripts\python.exe -m pip install -r requirements-optimization.txt
 ```
+
+## Live inspection prototype
+
+The local capture-and-review prototype records a camera feed while it analyzes a bounded queue of recent frames. It can show tracked candidate alerts and save a roll video, timestamp sidecar, per-defect images, category/review decisions, CSV/JSON event records, and a printable HTML report. Start with a local camera index or an OpenCV-compatible phone RTSP/MJPEG stream:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\live_inspection.py `
+  --source 0 --roll ROLL-2026-001 --device cuda --localizer-mode phase4-nano
+```
+
+Phone stream setup, output fields, warnings, and current limitations are in [LIVE_INSPECTION.md](LIVE_INSPECTION.md). Use `--localizer-mode phase4-nano` or `phase4-mobile` to pair either Phase 4 detector with C2; checkpoints and the RF-DETR files need to be present under `runs/` and `downloads/`. Packaged U-Net/PatchCore modes remain available. Coverage, continuous event metrics, and acceptance targets remain **UNVERIFIED** until evaluation on unseen, annotated moving-roll sessions. See the [latest model audit](MODEL_AUDIT_2026-12-18.md).
 
 Raw dataset archives and images, local path manifests, training logs, predictions, and non-selected checkpoints are intentionally excluded. The selected model artifacts are included separately under `artifacts/final/`. Obtain datasets from their recorded publishers, follow their licences, restore them locally, and regenerate path manifests before running training. Never copy a test manifest into training or calibration.
 
@@ -76,6 +99,7 @@ Run `scripts\evaluate_classifier_c2_unknown.py` only after the validation-select
 - `manifests/class_mapping.json` — supported classes and conservative source-label rules.
 - `audit/datasets.csv` — audited and skipped sources, counts, labels, licences, and intended uses.
 - `audit/research_sources.md` — reviewed public implementations and data/weight provenance.
+- `PROJECT_CHECKLIST.md` — active phase status, validation gates, and deferred live work.
 - `artifacts/final/` and `MODEL_ARTIFACTS.md` — selected model checkpoints, runtime variants, configuration, and SHA-256 checksums.
 - `requirements.lock.txt` and `requirements-optimization.txt` — training and optional ONNX dependencies.
 

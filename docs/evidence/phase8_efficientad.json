@@ -1,0 +1,17 @@
+{
+  "updates": 192,
+  "teacher_sha256": "c09aeaa2b33f244b3261a5efdaeae8f8284a949470a4c5a526c61275fe62684a",
+  "aux_sha256": "64d0c4859f35a461889e0147755a999a48b49bf38a7e0f9bd27003f10db02fe5",
+  "train_by_source": {
+    "WFDD/grid_cloth": 93,
+    "RAW_FABRID/unknown": 99
+  },
+  "clean_flagged": 7,
+  "clean_images": 147,
+  "spot_images_flagged": 182,
+  "spot_iou50": 1,
+  "spot_boxes": 449,
+  "threshold": 0.045157190412282944,
+  "mean_gpu_map_ms": 40.864027230220195,
+  "map_normalization_clean_train_images": 32
+}

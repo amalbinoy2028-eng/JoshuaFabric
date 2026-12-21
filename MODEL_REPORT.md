@@ -1,3 +1,5 @@
+> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+
 # FabricVision model report
 
 **Run date:** 16 December 2026
