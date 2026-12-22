@@ -15,3 +15,5 @@
 | [Historical reports](archive/) | Earlier results, preparation notes, and checklists |
 
 Historical reports refer to generated outputs under `runs/`, `results/`, `audit/`, and `manifests/`. The source checkout includes the aggregate evidence listed above. Regenerate or transfer experiment-specific outputs when reproducing those runs.
+
+[Current recorded F1 and other metrics](CURRENT_SCORES.md) summarizes the latest classifier runs and selected model evidence.

@@ -1,0 +1,1188 @@
+{
+  "classifier_c2_d0_resume36": {
+    "best_epoch": 28,
+    "threshold": 0.65,
+    "crop_counts": {
+      "train": 3610,
+      "val": 973
+    },
+    "validation": {
+      "examples": 973,
+      "macro_f1": 0.8335377196020135,
+      "accuracy": 0.8396711202466598,
+      "class_report": {
+        "hole/tear": {
+          "precision": 0.8529411764705882,
+          "recall": 0.8529411764705882,
+          "f1-score": 0.8529411764705882,
+          "support": 136.0
+        },
+        "stain/discolouration": {
+          "precision": 0.8029739776951673,
+          "recall": 0.8404669260700389,
+          "f1-score": 0.8212927756653993,
+          "support": 257.0
+        },
+        "thread damage": {
+          "precision": 0.7746478873239436,
+          "recall": 0.7674418604651163,
+          "f1-score": 0.7710280373831776,
+          "support": 215.0
+        },
+        "unknown/review": {
+          "precision": 0.9014084507042254,
+          "recall": 0.8767123287671232,
+          "f1-score": 0.8888888888888888,
+          "support": 365.0
+        },
+        "accuracy": 0.8396711202466598,
+        "macro avg": {
+          "precision": 0.8329928730484811,
+          "recall": 0.8343905729432166,
+          "f1-score": 0.8335377196020135,
+          "support": 973.0
+        },
+        "weighted avg": {
+          "precision": 0.8406245555491758,
+          "recall": 0.8396711202466598,
+          "f1-score": 0.8399668199669427,
+          "support": 973.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          116,
+          8,
+          9,
+          3
+        ],
+        [
+          8,
+          216,
+          18,
+          15
+        ],
+        [
+          11,
+          22,
+          165,
+          17
+        ],
+        [
+          1,
+          23,
+          21,
+          320
+        ]
+      ],
+      "decision_thresholds": {
+        "0.5": {
+          "threshold": 0.5,
+          "known_total": 608,
+          "known_accepted": 554,
+          "known_reviewed": 54,
+          "known_review_rate": 0.08881578947368421,
+          "accepted_known_accuracy": 0.8826714801444043,
+          "unknown_total": 365,
+          "unknown_false_known": 40,
+          "unknown_review_recall": 0.8904109589041096
+        },
+        "0.65": {
+          "threshold": 0.65,
+          "known_total": 608,
+          "known_accepted": 494,
+          "known_reviewed": 114,
+          "known_review_rate": 0.1875,
+          "accepted_known_accuracy": 0.9109311740890689,
+          "unknown_total": 365,
+          "unknown_false_known": 27,
+          "unknown_review_recall": 0.9260273972602739
+        },
+        "0.8": {
+          "threshold": 0.8,
+          "known_total": 608,
+          "known_accepted": 436,
+          "known_reviewed": 172,
+          "known_review_rate": 0.28289473684210525,
+          "accepted_known_accuracy": 0.9334862385321101,
+          "unknown_total": 365,
+          "unknown_false_known": 14,
+          "unknown_review_recall": 0.9616438356164384
+        },
+        "0.9": {
+          "threshold": 0.9,
+          "known_total": 608,
+          "known_accepted": 369,
+          "known_reviewed": 239,
+          "known_review_rate": 0.3930921052631579,
+          "accepted_known_accuracy": 0.9566395663956639,
+          "unknown_total": 365,
+          "unknown_false_known": 8,
+          "unknown_review_recall": 0.9780821917808219
+        }
+      },
+      "domains": {
+        "BDFD9_VALID": {
+          "examples": 271,
+          "macro_f1_present_classes": 0.9353160614668538,
+          "accuracy": 0.9704797047970479,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "stain/discolouration": {
+              "precision": 0.8709677419354839,
+              "recall": 0.9,
+              "f1-score": 0.8852459016393442,
+              "support": 30.0
+            },
+            "thread damage": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "unknown/review": {
+              "precision": 0.9915966386554622,
+              "recall": 0.979253112033195,
+              "f1-score": 0.9853862212943633,
+              "support": 241.0
+            },
+            "accuracy": 0.9704797047970479,
+            "macro avg": {
+              "precision": 0.46564109514773655,
+              "recall": 0.46981327800829875,
+              "f1-score": 0.4676580307334269,
+              "support": 271.0
+            },
+            "weighted avg": {
+              "precision": 0.9782428862510367,
+              "recall": 0.9704797047970479,
+              "f1-score": 0.9743005770521103,
+              "support": 271.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              27,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              1,
+              236
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 30,
+              "known_accepted": 28,
+              "known_reviewed": 2,
+              "known_review_rate": 0.06666666666666667,
+              "accepted_known_accuracy": 0.9642857142857143,
+              "unknown_total": 241,
+              "unknown_false_known": 4,
+              "unknown_review_recall": 0.983402489626556
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 30,
+              "known_accepted": 27,
+              "known_reviewed": 3,
+              "known_review_rate": 0.1,
+              "accepted_known_accuracy": 0.9629629629629629,
+              "unknown_total": 241,
+              "unknown_false_known": 3,
+              "unknown_review_recall": 0.9875518672199171
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 30,
+              "known_accepted": 24,
+              "known_reviewed": 6,
+              "known_review_rate": 0.2,
+              "accepted_known_accuracy": 1.0,
+              "unknown_total": 241,
+              "unknown_false_known": 2,
+              "unknown_review_recall": 0.991701244813278
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 30,
+              "known_accepted": 21,
+              "known_reviewed": 9,
+              "known_review_rate": 0.3,
+              "accepted_known_accuracy": 1.0,
+              "unknown_total": 241,
+              "unknown_false_known": 2,
+              "unknown_review_recall": 0.991701244813278
+            }
+          }
+        },
+        "FABRID_V5_CLEAN": {
+          "examples": 357,
+          "macro_f1_present_classes": 0.8551768835919039,
+          "accuracy": 0.84593837535014,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.8947368421052632,
+              "recall": 0.8673469387755102,
+              "f1-score": 0.8808290155440415,
+              "support": 98.0
+            },
+            "stain/discolouration": {
+              "precision": 0.8714285714285714,
+              "recall": 0.8531468531468531,
+              "f1-score": 0.8621908127208481,
+              "support": 143.0
+            },
+            "thread damage": {
+              "precision": 0.8260869565217391,
+              "recall": 0.8189655172413793,
+              "f1-score": 0.8225108225108225,
+              "support": 116.0
+            },
+            "unknown/review": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "accuracy": 0.84593837535014,
+            "macro avg": {
+              "precision": 0.6480630925138935,
+              "recall": 0.6348648272909356,
+              "f1-score": 0.641382662693928,
+              "support": 357.0
+            },
+            "weighted avg": {
+              "precision": 0.8630940705801771,
+              "recall": 0.84593837535014,
+              "f1-score": 0.854413964015834,
+              "support": 357.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              85,
+              5,
+              8,
+              0
+            ],
+            [
+              5,
+              122,
+              12,
+              4
+            ],
+            [
+              5,
+              13,
+              95,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 357,
+              "known_accepted": 342,
+              "known_reviewed": 15,
+              "known_review_rate": 0.04201680672268908,
+              "accepted_known_accuracy": 0.8771929824561403,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 357,
+              "known_accepted": 306,
+              "known_reviewed": 51,
+              "known_review_rate": 0.14285714285714285,
+              "accepted_known_accuracy": 0.9052287581699346,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 357,
+              "known_accepted": 274,
+              "known_reviewed": 83,
+              "known_review_rate": 0.23249299719887956,
+              "accepted_known_accuracy": 0.927007299270073,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 357,
+              "known_accepted": 234,
+              "known_reviewed": 123,
+              "known_review_rate": 0.3445378151260504,
+              "accepted_known_accuracy": 0.9487179487179487,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            }
+          }
+        },
+        "TILDA_OBB_V1": {
+          "examples": 221,
+          "macro_f1_present_classes": 0.8075784134066343,
+          "accuracy": 0.7601809954751131,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.7948717948717948,
+              "recall": 0.8157894736842105,
+              "f1-score": 0.8051948051948052,
+              "support": 38.0
+            },
+            "stain/discolouration": {
+              "precision": 0.8481012658227848,
+              "recall": 0.7976190476190477,
+              "f1-score": 0.8220858895705522,
+              "support": 84.0
+            },
+            "thread damage": {
+              "precision": 0.9090909090909091,
+              "recall": 0.7070707070707071,
+              "f1-score": 0.7954545454545454,
+              "support": 99.0
+            },
+            "unknown/review": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "accuracy": 0.7601809954751131,
+            "macro avg": {
+              "precision": 0.6380159924463722,
+              "recall": 0.5801198070934913,
+              "f1-score": 0.6056838100549757,
+              "support": 221.0
+            },
+            "weighted avg": {
+              "precision": 0.8662698395214575,
+              "recall": 0.7601809954751131,
+              "f1-score": 0.8072516620874615,
+              "support": 221.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              31,
+              3,
+              1,
+              3
+            ],
+            [
+              2,
+              67,
+              6,
+              9
+            ],
+            [
+              6,
+              9,
+              70,
+              14
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 221,
+              "known_accepted": 184,
+              "known_reviewed": 37,
+              "known_review_rate": 0.167420814479638,
+              "accepted_known_accuracy": 0.8804347826086957,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 221,
+              "known_accepted": 161,
+              "known_reviewed": 60,
+              "known_review_rate": 0.27149321266968324,
+              "accepted_known_accuracy": 0.9130434782608695,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 221,
+              "known_accepted": 138,
+              "known_reviewed": 83,
+              "known_review_rate": 0.3755656108597285,
+              "accepted_known_accuracy": 0.9347826086956522,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 221,
+              "known_accepted": 114,
+              "known_reviewed": 107,
+              "known_review_rate": 0.4841628959276018,
+              "accepted_known_accuracy": 0.9649122807017544,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            }
+          }
+        },
+        "TILDA_UNKNOWN_VAL": {
+          "examples": 124,
+          "macro_f1_present_classes": 0.8076923076923077,
+          "accuracy": 0.6774193548387096,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "stain/discolouration": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "thread damage": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "unknown/review": {
+              "precision": 1.0,
+              "recall": 0.6774193548387096,
+              "f1-score": 0.8076923076923077,
+              "support": 124.0
+            },
+            "accuracy": 0.6774193548387096,
+            "macro avg": {
+              "precision": 0.25,
+              "recall": 0.1693548387096774,
+              "f1-score": 0.20192307692307693,
+              "support": 124.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 0.6774193548387096,
+              "f1-score": 0.8076923076923077,
+              "support": 124.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              19,
+              20,
+              84
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 36,
+              "unknown_review_recall": 0.7096774193548387
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 24,
+              "unknown_review_recall": 0.8064516129032258
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 12,
+              "unknown_review_recall": 0.9032258064516129
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 6,
+              "unknown_review_recall": 0.9516129032258065
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "status": "deferred; run scripts/evaluate_classifier_c2_unknown.py after freezing this checkpoint"
+    }
+  },
+  "classifier_c2_d1_garment_resume24": {
+    "best_epoch": 22,
+    "threshold": 0.8,
+    "crop_counts": {
+      "train": 4979,
+      "val": 973
+    },
+    "validation": {
+      "examples": 973,
+      "macro_f1": 0.8216172349830294,
+      "accuracy": 0.8314491264131552,
+      "class_report": {
+        "hole/tear": {
+          "precision": 0.7880794701986755,
+          "recall": 0.875,
+          "f1-score": 0.8292682926829268,
+          "support": 136.0
+        },
+        "stain/discolouration": {
+          "precision": 0.813953488372093,
+          "recall": 0.8171206225680934,
+          "f1-score": 0.8155339805825242,
+          "support": 257.0
+        },
+        "thread damage": {
+          "precision": 0.7607655502392344,
+          "recall": 0.7395348837209302,
+          "f1-score": 0.75,
+          "support": 215.0
+        },
+        "unknown/review": {
+          "precision": 0.9042253521126761,
+          "recall": 0.8794520547945206,
+          "f1-score": 0.8916666666666667,
+          "support": 365.0
+        },
+        "accuracy": 0.8314491264131552,
+        "macro avg": {
+          "precision": 0.8167559652306697,
+          "recall": 0.8277768902708861,
+          "f1-score": 0.8216172349830294,
+          "support": 973.0
+        },
+        "weighted avg": {
+          "precision": 0.8324477916559199,
+          "recall": 0.8314491264131552,
+          "f1-score": 0.8315324297512027,
+          "support": 973.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          119,
+          6,
+          8,
+          3
+        ],
+        [
+          17,
+          210,
+          20,
+          10
+        ],
+        [
+          13,
+          22,
+          159,
+          21
+        ],
+        [
+          2,
+          20,
+          22,
+          321
+        ]
+      ],
+      "decision_thresholds": {
+        "0.5": {
+          "threshold": 0.5,
+          "known_total": 608,
+          "known_accepted": 552,
+          "known_reviewed": 56,
+          "known_review_rate": 0.09210526315789473,
+          "accepted_known_accuracy": 0.8623188405797102,
+          "unknown_total": 365,
+          "unknown_false_known": 37,
+          "unknown_review_recall": 0.8986301369863013
+        },
+        "0.65": {
+          "threshold": 0.65,
+          "known_total": 608,
+          "known_accepted": 496,
+          "known_reviewed": 112,
+          "known_review_rate": 0.18421052631578946,
+          "accepted_known_accuracy": 0.8810483870967742,
+          "unknown_total": 365,
+          "unknown_false_known": 23,
+          "unknown_review_recall": 0.936986301369863
+        },
+        "0.8": {
+          "threshold": 0.8,
+          "known_total": 608,
+          "known_accepted": 417,
+          "known_reviewed": 191,
+          "known_review_rate": 0.31414473684210525,
+          "accepted_known_accuracy": 0.9232613908872902,
+          "unknown_total": 365,
+          "unknown_false_known": 13,
+          "unknown_review_recall": 0.9643835616438357
+        },
+        "0.9": {
+          "threshold": 0.9,
+          "known_total": 608,
+          "known_accepted": 335,
+          "known_reviewed": 273,
+          "known_review_rate": 0.44901315789473684,
+          "accepted_known_accuracy": 0.9492537313432836,
+          "unknown_total": 365,
+          "unknown_false_known": 6,
+          "unknown_review_recall": 0.9835616438356164
+        }
+      },
+      "domains": {
+        "BDFD9_VALID": {
+          "examples": 271,
+          "macro_f1_present_classes": 0.9534777410507068,
+          "accuracy": 0.981549815498155,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "stain/discolouration": {
+              "precision": 0.9310344827586207,
+              "recall": 0.9,
+              "f1-score": 0.9152542372881356,
+              "support": 30.0
+            },
+            "thread damage": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "unknown/review": {
+              "precision": 0.991701244813278,
+              "recall": 0.991701244813278,
+              "f1-score": 0.991701244813278,
+              "support": 241.0
+            },
+            "accuracy": 0.981549815498155,
+            "macro avg": {
+              "precision": 0.48068393189297465,
+              "recall": 0.4729253112033195,
+              "f1-score": 0.4767388705253534,
+              "support": 271.0
+            },
+            "weighted avg": {
+              "precision": 0.9849853670950502,
+              "recall": 0.981549815498155,
+              "f1-score": 0.983238476452561,
+              "support": 271.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              27,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              239
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 30,
+              "known_accepted": 28,
+              "known_reviewed": 2,
+              "known_review_rate": 0.06666666666666667,
+              "accepted_known_accuracy": 0.9642857142857143,
+              "unknown_total": 241,
+              "unknown_false_known": 2,
+              "unknown_review_recall": 0.991701244813278
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 30,
+              "known_accepted": 27,
+              "known_reviewed": 3,
+              "known_review_rate": 0.1,
+              "accepted_known_accuracy": 0.9629629629629629,
+              "unknown_total": 241,
+              "unknown_false_known": 2,
+              "unknown_review_recall": 0.991701244813278
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 30,
+              "known_accepted": 26,
+              "known_reviewed": 4,
+              "known_review_rate": 0.13333333333333333,
+              "accepted_known_accuracy": 0.9615384615384616,
+              "unknown_total": 241,
+              "unknown_false_known": 2,
+              "unknown_review_recall": 0.991701244813278
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 30,
+              "known_accepted": 22,
+              "known_reviewed": 8,
+              "known_review_rate": 0.26666666666666666,
+              "accepted_known_accuracy": 0.9545454545454546,
+              "unknown_total": 241,
+              "unknown_false_known": 1,
+              "unknown_review_recall": 0.995850622406639
+            }
+          }
+        },
+        "FABRID_V5_CLEAN": {
+          "examples": 357,
+          "macro_f1_present_classes": 0.8348023620901172,
+          "accuracy": 0.8263305322128851,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.8130841121495327,
+              "recall": 0.8877551020408163,
+              "f1-score": 0.848780487804878,
+              "support": 98.0
+            },
+            "stain/discolouration": {
+              "precision": 0.8837209302325582,
+              "recall": 0.7972027972027972,
+              "f1-score": 0.8382352941176471,
+              "support": 143.0
+            },
+            "thread damage": {
+              "precision": 0.8245614035087719,
+              "recall": 0.8103448275862069,
+              "f1-score": 0.8173913043478261,
+              "support": 116.0
+            },
+            "unknown/review": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "accuracy": 0.8263305322128851,
+            "macro avg": {
+              "precision": 0.6303416114727157,
+              "recall": 0.6238256817074551,
+              "f1-score": 0.6261017715675878,
+              "support": 357.0
+            },
+            "weighted avg": {
+              "precision": 0.845107727789713,
+              "recall": 0.8263305322128851,
+              "f1-score": 0.8343572161570012,
+              "support": 357.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              87,
+              4,
+              6,
+              1
+            ],
+            [
+              13,
+              114,
+              14,
+              2
+            ],
+            [
+              7,
+              11,
+              94,
+              4
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 357,
+              "known_accepted": 343,
+              "known_reviewed": 14,
+              "known_review_rate": 0.0392156862745098,
+              "accepted_known_accuracy": 0.8513119533527697,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 357,
+              "known_accepted": 308,
+              "known_reviewed": 49,
+              "known_review_rate": 0.13725490196078433,
+              "accepted_known_accuracy": 0.8733766233766234,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 357,
+              "known_accepted": 256,
+              "known_reviewed": 101,
+              "known_review_rate": 0.28291316526610644,
+              "accepted_known_accuracy": 0.921875,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 357,
+              "known_accepted": 212,
+              "known_reviewed": 145,
+              "known_review_rate": 0.4061624649859944,
+              "accepted_known_accuracy": 0.9433962264150944,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            }
+          }
+        },
+        "TILDA_OBB_V1": {
+          "examples": 221,
+          "macro_f1_present_classes": 0.7990886123238908,
+          "accuracy": 0.751131221719457,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.7804878048780488,
+              "recall": 0.8421052631578947,
+              "f1-score": 0.810126582278481,
+              "support": 38.0
+            },
+            "stain/discolouration": {
+              "precision": 0.8414634146341463,
+              "recall": 0.8214285714285714,
+              "f1-score": 0.8313253012048193,
+              "support": 84.0
+            },
+            "thread damage": {
+              "precision": 0.8904109589041096,
+              "recall": 0.6565656565656566,
+              "f1-score": 0.7558139534883721,
+              "support": 99.0
+            },
+            "unknown/review": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "accuracy": 0.751131221719457,
+            "macro avg": {
+              "precision": 0.6280905446040762,
+              "recall": 0.5800248727880306,
+              "f1-score": 0.5993164592429181,
+              "support": 221.0
+            },
+            "weighted avg": {
+              "precision": 0.8529056486250723,
+              "recall": 0.751131221719457,
+              "f1-score": 0.7938539222766332,
+              "support": 221.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              32,
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              69,
+              6,
+              6
+            ],
+            [
+              6,
+              11,
+              65,
+              17
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 221,
+              "known_accepted": 181,
+              "known_reviewed": 40,
+              "known_review_rate": 0.18099547511312217,
+              "accepted_known_accuracy": 0.8674033149171271,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 221,
+              "known_accepted": 161,
+              "known_reviewed": 60,
+              "known_review_rate": 0.27149321266968324,
+              "accepted_known_accuracy": 0.8819875776397516,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 221,
+              "known_accepted": 135,
+              "known_reviewed": 86,
+              "known_review_rate": 0.3891402714932127,
+              "accepted_known_accuracy": 0.9185185185185185,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 221,
+              "known_accepted": 101,
+              "known_reviewed": 120,
+              "known_review_rate": 0.5429864253393665,
+              "accepted_known_accuracy": 0.9603960396039604,
+              "unknown_total": 0,
+              "unknown_false_known": 0,
+              "unknown_review_recall": 1.0
+            }
+          }
+        },
+        "TILDA_UNKNOWN_VAL": {
+          "examples": 124,
+          "macro_f1_present_classes": 0.7961165048543689,
+          "accuracy": 0.6612903225806451,
+          "class_report": {
+            "hole/tear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "stain/discolouration": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "thread damage": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "unknown/review": {
+              "precision": 1.0,
+              "recall": 0.6612903225806451,
+              "f1-score": 0.7961165048543689,
+              "support": 124.0
+            },
+            "accuracy": 0.6612903225806451,
+            "macro avg": {
+              "precision": 0.25,
+              "recall": 0.16532258064516128,
+              "f1-score": 0.19902912621359223,
+              "support": 124.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 0.6612903225806451,
+              "f1-score": 0.7961165048543689,
+              "support": 124.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              18,
+              22,
+              82
+            ]
+          ],
+          "decision_thresholds": {
+            "0.5": {
+              "threshold": 0.5,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 35,
+              "unknown_review_recall": 0.717741935483871
+            },
+            "0.65": {
+              "threshold": 0.65,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 21,
+              "unknown_review_recall": 0.8306451612903226
+            },
+            "0.8": {
+              "threshold": 0.8,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 11,
+              "unknown_review_recall": 0.9112903225806451
+            },
+            "0.9": {
+              "threshold": 0.9,
+              "known_total": 0,
+              "known_accepted": 0,
+              "known_reviewed": 0,
+              "known_review_rate": 0.0,
+              "accepted_known_accuracy": null,
+              "unknown_total": 124,
+              "unknown_false_known": 5,
+              "unknown_review_recall": 0.9596774193548387
+            }
+          }
+        }
+      }
+    },
+    "test": {
+      "status": "deferred; run scripts/evaluate_classifier_c2_unknown.py after freezing this checkpoint"
+    }
+  }
+}
