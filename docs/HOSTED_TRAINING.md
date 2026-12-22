@@ -1,6 +1,6 @@
 # Continue training on Linux, Colab, or Kaggle
 
-Use [continue_training.ipynb](../notebooks/continue_training.ipynb) in a Linux GPU notebook. The notebook installs Python add-ons in an isolated environment that reuses the platform's CUDA-enabled PyTorch and Torchvision. It verifies the Git revision, CUDA, Torchvision NMS, and the transferred archive hashes before offering to train. Windows uses the [Windows handoff](TRAINING_HANDOFF.md) and its CUDA lock.
+Use [continue_training.ipynb](../notebooks/continue_training.ipynb) in a Linux GPU notebook. The notebook installs Python add-ons in an isolated environment that reuses the platform's CUDA-enabled PyTorch and Torchvision. It records the Git revision and verifies CUDA, Torchvision NMS, and the transferred archive hashes before offering to train. Windows uses the [Windows handoff](TRAINING_HANDOFF.md) and its CUDA lock.
 
 ## What to bring
 

@@ -252,7 +252,7 @@ def main():
     torch.set_num_threads(2)
     segment = args.task == "unet"
     path = args.output_dir or (Path("models") / f"{args.task}_final")
-    path.mkdir(exist_ok=True)
+    path.mkdir(parents=True, exist_ok=True)
     lock = FileLock(path / "training.lock", timeout=0)
     try:
         lock.acquire()
