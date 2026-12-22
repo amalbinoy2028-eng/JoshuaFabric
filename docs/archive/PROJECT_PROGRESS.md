@@ -1,6 +1,6 @@
-> Phase 8 is complete as a GPU replay experiment. [Current scores, checkpoints, and resume instructions](TRAINING_HANDOFF.md) supersede the historical entries below.
+> Phase 8 is complete as a GPU replay experiment. [Current scores, checkpoints, and resume instructions](../TRAINING_HANDOFF.md) supersede the historical entries below.
 
-> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+> [Inspection targets](../INSPECTION_GOAL.md) and the [Phase 8 report](../PHASE8_REPORT.md) have the current status.
 
 # FabricVision progress
 

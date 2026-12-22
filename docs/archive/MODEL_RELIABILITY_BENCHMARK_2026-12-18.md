@@ -1,4 +1,4 @@
-> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+> [Inspection targets](../INSPECTION_GOAL.md) and the [Phase 8 report](../PHASE8_REPORT.md) have the current status.
 
 # FabricVision reliability benchmark — 18 December 2026
 

@@ -1,4 +1,4 @@
-> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+> [Inspection targets](INSPECTION_GOAL.md) and the [Phase 8 report](PHASE8_REPORT.md) have the current status.
 
 # Selected model artifacts
 
@@ -41,6 +41,6 @@ The ONNX model expects a normalized 160×160 RGB float tensor; the inspector per
 
 ## Limits and provenance
 
-These are research checkpoints, not a factory release candidate. The U-Net can fragment one defect into many regions. C2 substantially reduced confident known labels on the evaluated unfamiliar/ambiguous crops, but it has not been tested on a genuinely new source after training, and its review behavior is not a guarantee for future defect types. PatchCore V4 has the best validation F1 among the tested candidates, with a slower GPU pass than V3. Read [MODEL_REPORT.md](MODEL_REPORT.md) and [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) before using the artifacts.
+These are research checkpoints, not a factory release candidate. The U-Net can fragment one defect into many regions. C2 substantially reduced confident known labels on the evaluated unfamiliar/ambiguous crops, but it has not been tested on a genuinely new source after training, and its review behavior is not a guarantee for future defect types. PatchCore V4 has the best validation F1 among the tested candidates, with a slower GPU pass than V3. Read [MODEL_REPORT.md](archive/MODEL_REPORT.md) and [PROJECT_PROGRESS.md](archive/PROJECT_PROGRESS.md) before using the artifacts.
 
 The C1 classifier uses FabriD V5 and mapped TILDA-OBB known crops. C2 also uses official BDFD9 train/validation crops and TILDA Cut/Foreign Object training examples as unknown/review. PatchCore and U-Net use the sources listed in the report and dataset inventory. AITEX and WFDD redistribution terms were not established in this audit. Check source terms and the pretrained-weight provenance before redistributing these artifacts or using them commercially.

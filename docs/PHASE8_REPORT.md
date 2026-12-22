@@ -38,16 +38,16 @@ All 18 runs recorded the complete clips without worker or source errors. Warmed 
 
 On three sampled frames of the same shirt-ink spot, Nano ROI matched and named all three at IoU .50. Mobile ROI matched and named one. The sample is separate from paced replay and does not establish event recall. The galleries show the ROI, boxes, C2 names and PatchCore heat. EfficientAD produced a stronger response on the fabric/skin boundary than on the shirt ink in its midpoint sample.
 
-For the next fixed-camera smoke test, set the ROI against the real fabric path and run a representative plain and patterned sequence at measured roll speed. Calibrate on new clean patterned sessions before using a phone threshold. Use `runs/phase7/PHONE_TEST.md` for physical event labels and timing. Continue profiling proposal and evidence throughput before making coverage claims. Event precision and recall, false alerts per clean minute, scan coverage and capture-to-visible latency remain unverified.
+For the next fixed-camera smoke test, set the ROI against the real fabric path and run a representative plain and patterned sequence at measured roll speed. Calibrate on new clean patterned sessions before using a phone threshold. Follow the [phone test protocol](PHONE_TEST.md) for physical event labels and timing. Continue profiling proposal and evidence throughput before making coverage claims. Event precision and recall, false alerts per clean minute, scan coverage and capture-to-visible latency remain unverified.
 
-## Commands
+## Replay and recalibration
+
+After [restoring the detector files](TRAINING_HANDOFF.md), use the checked-in development calibration to replay the clips from a fresh checkout.
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\phase8_roi_benchmark.py
-.\.venv\Scripts\python.exe scripts\phase8_roi_benchmark.py --exact-mobile
 powershell -File scripts\phase8_replay.ps1 -SkipCompleted
 powershell -File scripts\phase8_replay.ps1 -Warm -RoiOnly -SkipCompleted
-.\.venv\Scripts\python.exe scripts\phase8_gallery.py
-.\.venv\Scripts\python.exe scripts\phase8_efficientad.py
 .\.venv\Scripts\python.exe scripts\report_phase8_replay.py
 ```
+
+With the Phase 6 development manifest and images restored, run `phase8_roi_benchmark.py` and then `phase8_roi_benchmark.py --exact-mobile`. Pass `-Calibration runs/phase8/development_exact.json` to replay using those new settings. `phase8_gallery.py` generates visual examples from the saved clips. `phase8_efficientad.py` requires the local training images, upstream teacher, and auxiliary images used by the anomaly pilot.

@@ -552,6 +552,8 @@ def main() -> None:
         parser.error("Warm-up requires a CUDA Nano or Mobile detector")
     if args.batch_evidence and (not args.fast_path or args.localizer_mode not in {"phase4-nano","phase4-mobile"}):
         parser.error("Batched evidence requires the Nano or Mobile fast path")
+    if not args.headless and not cv2.currentUIFramework():
+        parser.error("OpenCV has no GUI backend. Use --headless or an OpenCV build with preview support.")
     if args.fast_path:
         cv2.setNumThreads(1)
     if args.nano_tiles and args.localizer_mode != "phase4-nano":

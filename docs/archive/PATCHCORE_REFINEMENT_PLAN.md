@@ -1,4 +1,4 @@
-> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+> [Inspection targets](../INSPECTION_GOAL.md) and the [Phase 8 report](../PHASE8_REPORT.md) have the current status.
 
 # FabricVision model refinement
 
@@ -11,7 +11,7 @@
 
 ## U-Net implementation plan
 
-The image-level AITEX, RAW-FABRID and WFDD split files and mask audit are in [manifests/unet](manifests/unet). RAW-FABRID uses the patch representation. The 293 reserved defective patches from eligible training rolls have real masks and may be used for segmentation training. Rollo2A and Rollo4A remain validation and test respectively. WFDD defect masks remain reserved for testing. AITEX images with missing or empty defect masks were excluded.
+The image-level AITEX, RAW-FABRID and WFDD split files and mask audit are in manifests/unet (`manifests/unet`, local run output). RAW-FABRID uses the patch representation. The 293 reserved defective patches from eligible training rolls have real masks and may be used for segmentation training. Rollo2A and Rollo4A remain validation and test respectively. WFDD defect masks remain reserved for testing. AITEX images with missing or empty defect masks were excluded.
 
 1. Generate overlap tiles after assigning source images to their audited splits. Union multiple AITEX masks, preserve normal tiles with empty masks and prioritize positive tiles that retain small defects.
 2. Smoke-test ResNet34 U-Net on mixed positive and normal tiles, then train a 256-pixel baseline with BCE plus Dice. Save resumable optimizer and model state and select using validation Dice and region recall.

@@ -1,12 +1,13 @@
-param([switch]$SkipCompleted,[switch]$Warm,[switch]$RoiOnly)
+param(
+    [switch]$SkipCompleted,
+    [switch]$Warm,
+    [switch]$RoiOnly,
+    [string]$Calibration = 'docs/evidence/phase8_development.json'
+)
 $ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $root = 'runs/phase8'
-$deadline = (Get-Date).AddMinutes(10)
-while (-not (Test-Path "$root/development_exact.json")) {
-    if ((Get-Date) -gt $deadline) { throw 'Exact Mobile calibration expired' }
-    Start-Sleep -Seconds 5
-}
-$dev = Get-Content "$root/development_exact.json" -Raw | ConvertFrom-Json
+$dev = Get-Content -LiteralPath $Calibration -Raw | ConvertFrom-Json
 $roi = ($dev.roi_normalized | ForEach-Object { ([double]$_).ToString('R',[cultureinfo]::InvariantCulture) }) -join ','
 $classifier = 'models/experiments/classifier_c2_d0_resume36/best.pt'
 $nano = 'runs/phase6_rolls/stain_pattern/epoch1.pt'

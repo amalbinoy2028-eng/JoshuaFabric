@@ -41,7 +41,7 @@ Values are percentages except counts, milliseconds, frames per second and alerts
 
 ## Order of work
 
-1. Compare local pretrained detectors with frozen controls on the same development images. See [repository checks](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md).
+1. Compare local pretrained detectors with frozen controls on the same development images. See repository checks (`runs/jf_live_inspection_20261218/PUBLIC_CHECK.md`, local run output).
 2. Verify box labels and split by roll or parent before cropping. Remove cross-split duplicates and hold out unseen sources. Run paired 3–5 epoch pilots on verified boxes. Add one source addressing tiny or nearby misses, then balance with verified clean examples. Keep seed, steps and validation fixed within each data comparison.
 3. Advance only validation improvements. Prioritize recall, then false alarms and stable performance. Test higher resolution and tiling separately. Validate area with true masks and categories on actual detector crops. Compare with frozen C2 at matched review coverage.
 4. Compare trackers on labelled moving rolls. Integrate independent recording, warnings, alerts and automatic reports. Verify speed and complete documentation. Use the simplest pipeline meeting all minimums.

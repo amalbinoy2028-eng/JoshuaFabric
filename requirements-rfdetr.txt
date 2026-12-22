@@ -1,0 +1,6 @@
+# Add-ons used with the pinned RF-DETR source checkout and the base lock.
+-c requirements.lock.txt
+pydantic==2.14.4
+supervision==0.34.0
+torch-hungarian==0.2.0
+pyDeprecate==0.16.0

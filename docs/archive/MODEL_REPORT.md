@@ -1,4 +1,4 @@
-> [Current verification targets](INSPECTION_GOAL.md) and [repository validation](runs/jf_live_inspection_20261218/PUBLIC_CHECK.md) supersede earlier targets and status below.
+> [Inspection targets](../INSPECTION_GOAL.md) and the [Phase 8 report](../PHASE8_REPORT.md) have the current status.
 
 # FabricVision model report
 
@@ -146,7 +146,7 @@ Local images and result reports are not committed to Git. They are saved in:
 | Three-class C1 reference | `artifacts/final/mobilenet_v3_large_c1_tilda.pt` | Retained for direct comparison and the measured CPU ONNX runtime. |
 | Faster CPU crop category | `artifacts/final/mobilenet_v3_large_c1_tilda_selective_int8.onnx` | C1 validation quality matched FP32; measured model-only CPU p50 1.44 ms. Pair with the C1 checkpoint. |
 
-The selected PatchCore V4 and U-Net baseline checkpoints, MobileNetV3-Large C1 checkpoint, and its FP32 and selective-INT8 ONNX artifacts are packaged under `artifacts/final/` using Git LFS. No raw dataset files, local-path manifests, logs, or generated images are included. AITEX and WFDD redistribution terms were not established in this audit; review [audit/datasets.csv](audit/datasets.csv) before redistributing these model artifacts or using them commercially.
+The selected PatchCore V4 and U-Net baseline checkpoints, MobileNetV3-Large C1 checkpoint, and its FP32 and selective-INT8 ONNX artifacts are packaged under `artifacts/final/` using Git LFS. No raw dataset files, local-path manifests, logs, or generated images are included. AITEX and WFDD redistribution terms were not established in this audit; review [audit/datasets.csv](../../audit/datasets.csv) before redistributing these model artifacts or using them commercially.
 
 ## Honest limitations and next data
 

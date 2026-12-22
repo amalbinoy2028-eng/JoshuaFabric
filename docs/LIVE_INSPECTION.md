@@ -10,20 +10,20 @@ This local application can connect an OpenCV-compatible camera or stream, record
 
 ## Run
 
-From the project root in PowerShell:
+From the project root in PowerShell, after [installing the RF-DETR files and checkpoints](TRAINING_HANDOFF.md):
 
 ```powershell
-# Local webcam or capture card
+# Local webcam or capture card with the locked headless OpenCV environment
 .\.venv\Scripts\python.exe scripts\live_inspection.py `
-  --source 0 --roll ROLL-2026-001 --device cuda --localizer-mode phase4-nano
+  --source 0 --roll ROLL-2026-001 --device cuda --localizer-mode phase4-nano --headless
 
 # OpenCV-compatible phone RTSP/MJPEG feed
 .\.venv\Scripts\python.exe scripts\live_inspection.py `
   --source "rtsp://PHONE-STREAM-ADDRESS/stream" `
-  --roll ROLL-2026-001 --device cuda --localizer-mode phase4-nano
+  --roll ROLL-2026-001 --device cuda --localizer-mode phase4-nano --headless
 ```
 
-The app opens a live preview. Press **q** to stop and finalize, or press Ctrl+C in the terminal. Use `--headless` to omit the preview. Modes are `phase4-nano` (recall-oriented development detector), `phase4-mobile`, `unet`, `patchcore`, and `union` (the latter three use packaged proposal models). Detector thresholds default to 0.05; change them with `--detector-score-threshold`. On still-image development data, Mobile's clean-image counts improve at 0.50 but recall also falls; Nano flags nearly every clean image at 0.05. Neither threshold is calibrated for phone video. Every alert needs operator review. `--confirmation-hits` defaults to 1 so a candidate seen in only one analyzed frame is still alerted; increase it only after measuring the missed-defect/false-alert trade-off on labeled video.
+Use Ctrl+C to stop and finalize a headless recording. To show preview, use an OpenCV build with a GUI backend and omit `--headless`. Press **q** to finish from the preview window. Modes are `phase4-nano` (recall-oriented development detector), `phase4-mobile`, `unet`, `patchcore`, and `union` (the latter three use packaged proposal models). Detector thresholds default to 0.05 and can be set with `--detector-score-threshold`. Mobile trades recall for fewer clean alerts at 0.50 on still-image development data. Nano flags nearly every clean image at 0.05. Calibrate with labeled phone video. Every alert needs operator review. `--confirmation-hits` defaults to 1 so a candidate seen in only one analyzed frame is still alerted. Measure the missed-defect and false-alert trade-off on labeled video before changing it.
 
 For a saved clip, append `--pace-video` to replay at its source FPS. Without it, OpenCV decodes files as fast as possible and the bounded queue will skip frames; that mode is only useful for checking that recording/report outputs work.
 
