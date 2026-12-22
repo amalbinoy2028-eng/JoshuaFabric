@@ -4,10 +4,10 @@ import argparse
 from collections import Counter
 import csv
 import json
-import msvcrt
 from pathlib import Path
 import random
 
+from filelock import FileLock, Timeout
 import numpy as np
 from PIL import Image
 from sklearn.metrics import classification_report, confusion_matrix
@@ -253,13 +253,19 @@ def main():
     segment = args.task == "unet"
     path = args.output_dir or (Path("models") / f"{args.task}_final")
     path.mkdir(exist_ok=True)
-    lock = (path / "training.lock").open("a+b")
-    lock.seek(0)
+    lock = FileLock(path / "training.lock", timeout=0)
     try:
-        msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-    except OSError:
+        lock.acquire()
+    except Timeout:
         print(f"{args.task} training is already running", flush=True)
         return
+    try:
+        train(args, path, segment)
+    finally:
+        lock.release()
+
+
+def train(args, path, segment):
     if (path / "report.json").exists():
         print(f"{args.task} already has a completed test report", flush=True)
         return

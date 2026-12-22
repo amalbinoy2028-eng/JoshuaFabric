@@ -1,0 +1,11 @@
+# Hosted GPU add-ons. Keep the PyTorch/Torchvision pair installed by the runtime.
+filelock
+numpy>=2,<3
+pillow>=11
+scipy
+scikit-learn
+opencv-python-headless
+pydantic>=2,<3
+supervision==0.34.0
+pyDeprecate==0.16.0
+torch-hungarian==0.2.0

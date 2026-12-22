@@ -6,6 +6,8 @@ Phase 6 stain Nano epoch 1 remains the reference. Warmed Nano ROI is the next fi
 
 From the repository root, finish the [quick start](../README.md) and run the commands below in PowerShell. Phase 8 replay and Nano continuation use the pinned RF-DETR source. Photo and basic U-Net replay use the base environment alone.
 
+Run `py -3.14 scripts/restore_training_handoff.py` to verify the ten handoff checkpoints. If the branch you cloned has source and metadata only, extract the verified private weight archive described below into the checkout and repeat the check. See the [hosted training guide](HOSTED_TRAINING.md) for Colab or Kaggle.
+
 ```powershell
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements-rfdetr.txt
@@ -44,6 +46,8 @@ To reproduce the full cold comparison also run `powershell -File scripts/phase8_
 | `runs/transfer/fabricvision-phase8-weights.zip` | Ten continuation and inference checkpoints, portable Phase 7 manifest, and the RF-DETR initialization file |
 | `runs/transfer/fabricvision-phase7-source-images.zip` | The 5,309 publisher images required by the two frozen Phase 7 arms |
 | `runs/transfer/SHA256SUMS.txt` | Checksums for both archives |
+| `runs/transfer/fabricvision-phase7-exact-caches.zip` and `.zip.sha256` | Original Nano preprocessing outputs for another OS or image-library build |
+| `runs/transfer/fabricvision-c2-training-inputs.zip` and `.zip.sha256` | D0 and D1 train/validation manifests with relative paths and 4,206 original images |
 
 Copy the files you need from the first device by a private means consistent with publisher terms. Compare `Get-FileHash <archive> -Algorithm SHA256` with `SHA256SUMS.txt`. In a fresh checkout, extract selected archives into the root so that `artifacts/`, `downloads/`, and `datasets/` are populated. The weight archive is a fallback for the handoff checkpoints. The still-image files under `artifacts/final/` come from Git LFS. The source-image archive covers Phase 7 training and development and contains no test clips or sealed holdout material.
 
@@ -60,7 +64,7 @@ Replace `control` with `small_spot` in both commands for the tighter-crop arm. R
 
 ## Continue the C2 D0/D1 classifiers
 
-These two runs have their best and last states under `models/experiments/` after `--install-weights`. Copy the original train and validation manifests with their matching images, then rebase the absolute `path` column to the second checkout. Alternatively restore the source releases and regenerate the data with the repo's preparation scripts. The Phase 7 source-image archive covers the Nano arms only.
+These two runs have their best and last states under `models/experiments/` after `--install-weights`. Verify and extract `fabricvision-c2-training-inputs.zip` at the repo root, or restore the source releases and regenerate the data with the repo's preparation scripts. Run the trainer from the repo root so relative image paths resolve correctly.
 
 | Run | Saved epoch | Manifest directory | Checkpoint directory |
 | --- | ---: | --- | --- |

@@ -17,7 +17,6 @@ $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r requirements.lock.txt
 & $python -m pip check
 & $python -m unittest discover -s tests
-& $python scripts/restore_training_handoff.py
 ```
 
 Run a still-image smoke test with the packaged models and a generated image.
@@ -43,10 +42,11 @@ The summary records captured and analyzed frames. The bounded queue can skip ana
 | --- | --- |
 | Understand the code, dependencies, and gaps | [Codebase analysis](docs/CODEBASE.md) |
 | Restore detector weights, run Phase 8 replay, or resume training | [Training handoff](docs/TRAINING_HANDOFF.md) |
+| Resume in Colab, Kaggle, or another Linux GPU notebook | [Hosted training](docs/HOSTED_TRAINING.md) and [notebook](notebooks/continue_training.ipynb) |
 | Use a phone or webcam and interpret the output | [Live inspection](docs/LIVE_INSPECTION.md) |
 | Read current results and plan the next evaluation | [Phase 8 report](docs/PHASE8_REPORT.md), [inspection targets](docs/INSPECTION_GOAL.md), and [phone protocol](docs/PHONE_TEST.md) |
 | Locate checkpoints, dataset sources, and historical reports | [Documentation index](docs/README.md) |
 
-The source and tests are in `scripts/` and `tests/`. Git LFS stores the selected weights in `artifacts/final/` and portable checkpoints in `artifacts/handoff/`. Public aggregate evidence lives in `docs/evidence/`. Publisher archives, extracted datasets, absolute-path manifests, and generated runs stay local. Exact training continuation needs the matching source images. The [training handoff](docs/TRAINING_HANDOFF.md) covers private transfer and data restoration.
+The source and tests are in `scripts/` and `tests/`. Git LFS stores the selected weights in `artifacts/final/`. Portable checkpoints go in `artifacts/handoff/` and public aggregate evidence lives in `docs/evidence/`. Publisher archives, extracted datasets, absolute-path manifests, and generated runs stay local. Exact training continuation needs the matching source images. The [training handoff](docs/TRAINING_HANDOFF.md) covers checkpoint retrieval, private transfer, and data restoration.
 
 Phase 6 stain Nano epoch 1 remains the reference detector. Warmed Nano ROI processed 271 of 542 replay frames at 12.33–13.67 FPS across the three clips, below the 15 FPS goal. Physical-event accuracy and phone capture-to-overlay timing still need annotated moving-roll sessions.
