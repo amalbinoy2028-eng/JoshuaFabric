@@ -32,3 +32,6 @@ manifests/*
 scripts/drive_inventory.json
 scripts/restore_drive.ps1
 scripts/resume_raw_fabrid.ps1
+
+# Restored checkpoint copies on source-only checkouts.
+/artifacts/handoff/*.pt
